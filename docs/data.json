@@ -1,5 +1,5 @@
 {
-  "updated_at": "23:32:52 15/12/2026",
+  "updated_at": "23:34:13 15/12/2026",
   "stocks": [
     {
       "symbol": "HPG",
@@ -8,7 +8,7 @@
       "price": 20050.0,
       "change": 250.0,
       "change_pct": 1.26,
-      "volume": 16214398
+      "volume": 16211898
     },
     {
       "symbol": "HSG",
@@ -17,7 +17,7 @@
       "price": 9840.0,
       "change": -150.0,
       "change_pct": -1.5,
-      "volume": 4515034
+      "volume": 4517634
     },
     {
       "symbol": "CTD",
@@ -62,10 +62,21 @@
       "price": 48700.0,
       "change": 1000.0,
       "change_pct": 2.1,
-      "volume": 11572152
+      "volume": 11573852
     }
   ],
   "news": [
+    {
+      "title": "Bộ trưởng Bộ Xây dựng kiểm tra tiến độ cao tốc Quy Nhơn - Pleiku",
+      "link": "https://cafef.vn/bo-truong-bo-xay-dung-kiem-tra-tien-do-cao-toc-quy-nhon-pleiku-188261215223016838.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "15/12 23:31",
+      "timestamp": 1797352260,
+      "tags": [
+        "xây dựng"
+      ]
+    },
     {
       "title": "M&A địa ốc Việt Nam: Ai đang nắm quyền quyết định cuộc chơi?",
       "link": "https://cafef.vn/ma-dia-oc-viet-nam-ai-dang-nam-quyen-quyet-dinh-cuoc-choi-188261215222228051.chn",
@@ -235,15 +246,6 @@
       "category": "Kinh tế",
       "published": "15/12 19:11",
       "timestamp": 1797336682,
-      "tags": []
-    },
-    {
-      "title": "Đề xuất đầu tư hơn 1.442 tỷ đồng làm đường gom phía Đông đường Võ Văn Kiệt",
-      "link": "https://cafef.vn/de-xuat-dau-tu-hon-1442-ty-dong-lam-duong-gom-phia-dong-duong-vo-van-kiet-188261215175344395.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "15/12 18:35",
-      "timestamp": 1797334500,
       "tags": []
     },
     {
