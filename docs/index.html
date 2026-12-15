@@ -22,13 +22,27 @@
     .container { max-width: 720px; margin: 0 auto; padding: 14px 16px; }
     .section { display: none; }
     .section.active { display: block; }
-    .stock-card { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Bảng giá có thể bấm mở rộng */
+    .stock-card { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; border: 1px solid transparent; transition: border-color 0.2s; }
+    .stock-card.open { border-color: var(--accent); }
+    .stock-header { display: flex; justify-content: space-between; align-items: center; }
     .stock-left .sym { font-size: 17px; font-weight: 700; }
     .stock-left .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .stock-right { text-align: right; }
     .stock-right .price { font-size: 17px; font-weight: 700; }
     .stock-right .chg { font-size: 13px; font-weight: 600; margin-top: 2px; }
     .up { color: var(--green); } .down { color: var(--red); } .flat { color: var(--yellow); }
+
+    .stock-detail { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px solid #334155; }
+    .stock-card.open .stock-detail { display: block; }
+    .detail-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .detail-row strong { color: var(--text); }
+    .action-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .act-btn { flex: 1; text-align: center; text-decoration: none; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; background: #334155; color: var(--text); border: none; cursor: pointer; }
+    .act-btn.primary { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
+
+    /* Tin tức */
     .search-box { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: var(--card); color: var(--text); margin-bottom: 10px; font-size: 14px; }
     .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 6px; }
     .chip { white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 12px; border: 1px solid #334155; cursor: pointer; }
@@ -45,8 +59,8 @@
     <h1>📊 Kinh Tế – Xây Dựng – Chứng Khoán</h1>
     <div id="updated">Đang tải dữ liệu...</div>
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('news', this)">📰 Tin tức</button>
-      <button class="tab-btn" onclick="switchTab('stocks', this)">📈 Bảng giá</button>
+      <button id="btn-news" class="tab-btn active" onclick="switchTab('news', this)">📰 Tin tức</button>
+      <button id="btn-stocks" class="tab-btn" onclick="switchTab('stocks', this)">📈 Bảng giá</button>
     </div>
   </header>
 
@@ -77,6 +91,19 @@
       return Number(num).toLocaleString("vi-VN");
     }
 
+    function toggleStock(el) {
+      el.classList.toggle("open");
+    }
+
+    function filterNewsBySymbol(symbol, event) {
+      event.stopPropagation();
+      selectedCat = "Tất cả";
+      document.getElementById("searchInput").value = symbol;
+      switchTab("news", document.getElementById("btn-news"));
+      renderChips();
+      renderNews();
+    }
+
     function renderStocks() {
       const box = document.getElementById("stockList");
       if (!appData.stocks.length) {
@@ -87,14 +114,27 @@
         const cls = s.change > 0 ? "up" : (s.change < 0 ? "down" : "flat");
         const sign = s.change > 0 ? "+" : "";
         return `
-          <div class="stock-card">
-            <div class="stock-left">
-              <div class="sym">${s.symbol}</div>
-              <div class="meta">${s.name} · ${s.sector}</div>
+          <div class="stock-card" onclick="toggleStock(this)">
+            <div class="stock-header">
+              <div class="stock-left">
+                <div class="sym">${s.symbol}</div>
+                <div class="meta">${s.name} · ${s.sector}</div>
+              </div>
+              <div class="stock-right">
+                <div class="price ${cls}">${formatVND(s.price)} đ</div>
+                <div class="chg ${cls}">${sign}${formatVND(s.change)} (${sign}${s.change_pct}%)</div>
+              </div>
             </div>
-            <div class="stock-right">
-              <div class="price ${cls}">${formatVND(s.price)} đ</div>
-              <div class="chg ${cls}">${sign}${formatVND(s.change)} (${sign}${s.change_pct}%)</div>
+            <div class="stock-detail">
+              <div class="detail-row">
+                <span>Khối lượng phiên gần nhất:</span>
+                <strong>${formatVND(s.volume)} CP</strong>
+              </div>
+              <div class="action-btns">
+                <a class="act-btn primary" href="https://fireant.vn/ma-chung-khoan/${s.symbol}" target="_blank" onclick="event.stopPropagation()">📊 FireAnt</a>
+                <a class="act-btn" href="https://simplize.vn/co-phieu/${s.symbol}" target="_blank" onclick="event.stopPropagation()">📑 Simplize</a>
+                <button class="act-btn" onclick="filterNewsBySymbol('${s.symbol}', event)">📰 Tin ${s.symbol}</button>
+              </div>
             </div>
           </div>`;
       }).join("");
