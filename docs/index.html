@@ -23,8 +23,14 @@
     .section { display: none; }
     .section.active { display: block; }
 
-    /* Bảng giá có thể bấm mở rộng */
-    .stock-card { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; border: 1px solid transparent; transition: border-color 0.2s; }
+    /* Ô tìm kiếm & Bộ lọc chip */
+    .search-box { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: var(--card); color: var(--text); margin-bottom: 10px; font-size: 14px; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 6px; -webkit-overflow-scrolling: touch; }
+    .chip { white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 12px; border: 1px solid #334155; cursor: pointer; }
+    .chip.active { background: #334155; color: #fff; border-color: var(--accent); }
+
+    /* Bảng giá */
+    .stock-card { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; border: 1px solid transparent; }
     .stock-card.open { border-color: var(--accent); }
     .stock-header { display: flex; justify-content: space-between; align-items: center; }
     .stock-left .sym { font-size: 17px; font-weight: 700; }
@@ -43,10 +49,6 @@
     .act-btn.primary { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
 
     /* Tin tức */
-    .search-box { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: var(--card); color: var(--text); margin-bottom: 10px; font-size: 14px; }
-    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 6px; }
-    .chip { white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 12px; border: 1px solid #334155; cursor: pointer; }
-    .chip.active { background: #334155; color: #fff; border-color: var(--accent); }
     .news-card { display: block; text-decoration: none; color: inherit; background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
     .news-title { font-size: 15px; line-height: 1.4; font-weight: 600; }
     .news-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 8px; }
@@ -65,13 +67,17 @@
   </header>
 
   <main class="container">
+    <!-- TAB TIN TỨC -->
     <section id="tab-news" class="section active">
-      <input type="text" id="searchInput" class="search-box" placeholder="Tìm theo từ khóa (thép, xi măng, HPG, lãi suất...)" oninput="renderNews()" />
+      <input type="text" id="searchInput" class="search-box" placeholder="Tìm tin theo từ khóa (thép, xi măng, HPG, lãi suất...)" oninput="renderNews()" />
       <div id="categoryChips" class="chips"></div>
       <div id="newsList"></div>
     </section>
 
+    <!-- TAB BẢNG GIÁ -->
     <section id="tab-stocks" class="section">
+      <input type="text" id="stockSearch" class="search-box" placeholder="Tìm mã CP (VD: HPG, SSI, VHM...) hoặc gõ mã bất kỳ" oninput="renderStocks()" />
+      <div id="sectorChips" class="chips"></div>
       <div id="stockList"></div>
     </section>
   </main>
@@ -79,6 +85,7 @@
   <script>
     let appData = { stocks: [], news: [] };
     let selectedCat = "Tất cả";
+    let selectedSector = "Tất cả";
 
     function switchTab(name, btn) {
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
@@ -104,13 +111,54 @@
       renderNews();
     }
 
+    function renderSectorChips() {
+      const sectors = ["Tất cả", "Tăng giá 🟢", "Giảm giá 🔴", ...new Set(appData.stocks.map(s => s.sector))];
+      document.getElementById("sectorChips").innerHTML = sectors.map(sec => `
+        <button class="chip ${sec === selectedSector ? 'active' : ''}" onclick="setSector('${sec}')">${sec}</button>
+      `).join("");
+    }
+
+    function setSector(sec) {
+      selectedSector = sec;
+      renderSectorChips();
+      renderStocks();
+    }
+
     function renderStocks() {
       const box = document.getElementById("stockList");
-      if (!appData.stocks.length) {
-        box.innerHTML = "<p style='color:#94a3b8'>Chưa có dữ liệu chứng khoán.</p>";
+      const q = document.getElementById("stockSearch").value.trim().toUpperCase();
+
+      const filtered = appData.stocks.filter(s => {
+        const matchSec = selectedSector === "Tất cả"
+          || (selectedSector === "Tăng giá 🟢" && s.change > 0)
+          || (selectedSector === "Giảm giá 🔴" && s.change < 0)
+          || s.sector === selectedSector;
+        const matchQ = !q || s.symbol.includes(q) || s.name.toUpperCase().includes(q) || s.sector.toUpperCase().includes(q);
+        return matchSec && matchQ;
+      });
+
+      if (!filtered.length) {
+        if (q.length >= 2 && q.length <= 5 && /^[A-Z0-9]+$/.test(q)) {
+          box.innerHTML = `
+            <div class="stock-card open">
+              <div class="stock-left">
+                <div class="sym">Tra cứu nhanh mã: ${q}</div>
+                <div class="meta">Mã này chưa có trong danh sách 35 mã mặc định</div>
+              </div>
+              <div class="stock-detail" style="display:block">
+                <div class="action-btns">
+                  <a class="act-btn primary" href="https://fireant.vn/ma-chung-khoan/${q}" target="_blank">📊 Xem ${q} trên FireAnt</a>
+                  <a class="act-btn" href="https://simplize.vn/co-phieu/${q}" target="_blank">📑 Xem ${q} trên Simplize</a>
+                </div>
+              </div>
+            </div>`;
+        } else {
+          box.innerHTML = "<p style='color:#94a3b8'>Không tìm thấy mã cổ phiếu phù hợp.</p>";
+        }
         return;
       }
-      box.innerHTML = appData.stocks.map(s => {
+
+      box.innerHTML = filtered.map(s => {
         const cls = s.change > 0 ? "up" : (s.change < 0 ? "down" : "flat");
         const sign = s.change > 0 ? "+" : "";
         return `
@@ -180,6 +228,7 @@
         const res = await fetch("./data.json?t=" + Date.now());
         appData = await res.json();
         document.getElementById("updated").textContent = "Cập nhật lúc: " + appData.updated_at;
+        renderSectorChips();
         renderStocks();
         renderChips();
         renderNews();
