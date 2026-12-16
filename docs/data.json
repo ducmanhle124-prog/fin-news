@@ -1,323 +1,561 @@
 {
-  "updated_at": "18:01:57 16/12/2026",
+  "updated_at": "03:23:30 17/12/2026",
   "stocks": [
     {
       "symbol": "CTD",
       "name": "Coteccons",
       "sector": "Xây dựng",
-      "price": 68800.0,
-      "change": 1700.0,
-      "change_pct": 2.53,
-      "volume": 423032
+      "price": 67100.0,
+      "change": 1000.0,
+      "change_pct": 1.51,
+      "volume": 312200
     },
     {
       "symbol": "VCG",
       "name": "Vinaconex",
       "sector": "Xây dựng",
-      "price": 13450.0,
-      "change": 150.0,
-      "change_pct": 1.13,
-      "volume": 1723307
+      "price": 13300.0,
+      "change": -200.0,
+      "change_pct": -1.48,
+      "volume": 1634000
     },
     {
       "symbol": "HHV",
       "name": "Đèo Cả (Hạ tầng)",
       "sector": "Xây dựng",
-      "price": 8990.0,
-      "change": 90.0,
-      "change_pct": 1.01,
-      "volume": 1041251
+      "price": 8900.0,
+      "change": -130.0,
+      "change_pct": -1.44,
+      "volume": 1650800
     },
     {
       "symbol": "FCN",
       "name": "FECON",
       "sector": "Xây dựng",
-      "price": 9750.0,
-      "change": -180.0,
-      "change_pct": -1.81,
-      "volume": 775781
+      "price": 9930.0,
+      "change": -40.0,
+      "change_pct": -0.4,
+      "volume": 503700
     },
     {
       "symbol": "CII",
       "name": "Hạ tầng TP.HCM",
       "sector": "Xây dựng",
       "price": 11700.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 7920684
+      "change": -100.0,
+      "change_pct": -0.85,
+      "volume": 6627200
     },
     {
       "symbol": "PC1",
       "name": "Tập đoàn PC1",
       "sector": "Xây dựng",
-      "price": 17450.0,
-      "change": -50.0,
-      "change_pct": -0.29,
-      "volume": 1244658
+      "price": 17500.0,
+      "change": -100.0,
+      "change_pct": -0.57,
+      "volume": 1325100
     },
     {
       "symbol": "HPG",
       "name": "Hòa Phát",
       "sector": "Vật liệu",
-      "price": 19900.0,
-      "change": -150.0,
-      "change_pct": -0.75,
-      "volume": 12333645
+      "price": 20050.0,
+      "change": 250.0,
+      "change_pct": 1.26,
+      "volume": 15913100
     },
     {
       "symbol": "HSG",
       "name": "Hoa Sen",
       "sector": "Vật liệu",
-      "price": 9910.0,
-      "change": 70.0,
-      "change_pct": 0.71,
-      "volume": 3438236
+      "price": 9840.0,
+      "change": -150.0,
+      "change_pct": -1.5,
+      "volume": 4545100
+    },
+    {
+      "symbol": "NKG",
+      "name": "Thép Nam Kim",
+      "sector": "Vật liệu",
+      "price": 10450.0,
+      "change": 150.0,
+      "change_pct": 1.46,
+      "volume": 3271500
     },
     {
       "symbol": "HT1",
       "name": "Xi măng Hà Tiên",
       "sector": "Vật liệu",
-      "price": 12550.0,
-      "change": -50.0,
-      "change_pct": -0.4,
-      "volume": 62844
+      "price": 12600.0,
+      "change": 150.0,
+      "change_pct": 1.2,
+      "volume": 262600
     },
     {
       "symbol": "KSB",
       "name": "Khoáng sản Bình Dương",
       "sector": "Vật liệu",
-      "price": 11650.0,
-      "change": 250.0,
-      "change_pct": 2.19,
-      "volume": 1969105
+      "price": 11400.0,
+      "change": -150.0,
+      "change_pct": -1.3,
+      "volume": 362100
     },
     {
       "symbol": "BMP",
       "name": "Nhựa Bình Minh",
       "sector": "Vật liệu",
-      "price": 128900.0,
-      "change": 500.0,
-      "change_pct": 0.39,
-      "volume": 30264
+      "price": 128400.0,
+      "change": -500.0,
+      "change_pct": -0.39,
+      "volume": 40300
     },
     {
       "symbol": "VCB",
       "name": "Vietcombank",
       "sector": "Ngân hàng",
-      "price": 47250.0,
-      "change": -250.0,
-      "change_pct": -0.53,
-      "volume": 3864565
+      "price": 47500.0,
+      "change": -300.0,
+      "change_pct": -0.63,
+      "volume": 4780700
     },
     {
       "symbol": "BID",
       "name": "BIDV",
       "sector": "Ngân hàng",
-      "price": 24550.0,
-      "change": -250.0,
-      "change_pct": -1.01,
-      "volume": 1733731
+      "price": 24800.0,
+      "change": 500.0,
+      "change_pct": 2.06,
+      "volume": 3057400
     },
     {
       "symbol": "CTG",
       "name": "VietinBank",
       "sector": "Ngân hàng",
-      "price": 29800.0,
-      "change": 50.0,
-      "change_pct": 0.17,
-      "volume": 3712981
+      "price": 29750.0,
+      "change": 300.0,
+      "change_pct": 1.02,
+      "volume": 5238900
     },
     {
       "symbol": "TCB",
       "name": "Techcombank",
       "sector": "Ngân hàng",
-      "price": 20750.0,
-      "change": -250.0,
-      "change_pct": -1.19,
-      "volume": 9029203
+      "price": 21000.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 7756700
     },
     {
       "symbol": "MBB",
       "name": "MBBank",
       "sector": "Ngân hàng",
-      "price": 18250.0,
-      "change": -100.0,
-      "change_pct": -0.54,
-      "volume": 5003211
+      "price": 18350.0,
+      "change": 50.0,
+      "change_pct": 0.27,
+      "volume": 5622700
     },
     {
       "symbol": "ACB",
       "name": "Ngân hàng ACB",
       "sector": "Ngân hàng",
-      "price": 19700.0,
-      "change": -200.0,
-      "change_pct": -1.01,
-      "volume": 8692905
+      "price": 19900.0,
+      "change": 100.0,
+      "change_pct": 0.51,
+      "volume": 4117700
     },
     {
       "symbol": "VPB",
       "name": "VPBank",
       "sector": "Ngân hàng",
-      "price": 19950.0,
-      "change": -250.0,
-      "change_pct": -1.24,
-      "volume": 11694987
+      "price": 20200.0,
+      "change": 250.0,
+      "change_pct": 1.25,
+      "volume": 8506700
     },
     {
       "symbol": "SSI",
       "name": "Chứng khoán SSI",
       "sector": "Chứng khoán",
       "price": 18500.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 12205085
+      "change": 250.0,
+      "change_pct": 1.37,
+      "volume": 10890500
     },
     {
       "symbol": "VND",
       "name": "VNDirect",
       "sector": "Chứng khoán",
       "price": 13350.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 6062133
+      "change": 50.0,
+      "change_pct": 0.38,
+      "volume": 5479300
     },
     {
       "symbol": "VCI",
       "name": "Vietcap",
       "sector": "Chứng khoán",
-      "price": 17650.0,
-      "change": 200.0,
-      "change_pct": 1.15,
-      "volume": 4462845
+      "price": 17450.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 3574400
     },
     {
       "symbol": "HCM",
       "name": "Chứng khoán HSC",
       "sector": "Chứng khoán",
-      "price": 22300.0,
-      "change": -150.0,
-      "change_pct": -0.67,
-      "volume": 1754710
+      "price": 22450.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 861700
     },
     {
       "symbol": "VHM",
       "name": "Vinhomes",
       "sector": "Bất động sản",
-      "price": 57000.0,
-      "change": -1000.0,
-      "change_pct": -1.72,
-      "volume": 5323712
+      "price": 58000.0,
+      "change": 200.0,
+      "change_pct": 0.35,
+      "volume": 5877600
     },
     {
       "symbol": "VIC",
       "name": "Vingroup",
       "sector": "Bất động sản",
-      "price": 243500.0,
-      "change": 2500.0,
-      "change_pct": 1.04,
-      "volume": 1298644
+      "price": 241000.0,
+      "change": -4000.0,
+      "change_pct": -1.63,
+      "volume": 918700
     },
     {
       "symbol": "KDH",
       "name": "Nhà Khang Điền",
       "sector": "Bất động sản",
       "price": 13150.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 3412855
+      "change": -50.0,
+      "change_pct": -0.38,
+      "volume": 2615100
     },
     {
       "symbol": "NLG",
       "name": "Nam Long",
       "sector": "Bất động sản",
       "price": 19050.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 1652113
+      "change": -450.0,
+      "change_pct": -2.31,
+      "volume": 1795300
     },
     {
       "symbol": "DXG",
       "name": "Đất Xanh",
       "sector": "Bất động sản",
-      "price": 10100.0,
-      "change": 50.0,
-      "change_pct": 0.5,
-      "volume": 10175235
+      "price": 10050.0,
+      "change": 60.0,
+      "change_pct": 0.6,
+      "volume": 7160600
     },
     {
       "symbol": "KBC",
       "name": "Kinh Bắc (KCN)",
       "sector": "Bất động sản",
-      "price": 26550.0,
-      "change": -50.0,
-      "change_pct": -0.19,
-      "volume": 4461169
+      "price": 26600.0,
+      "change": -200.0,
+      "change_pct": -0.75,
+      "volume": 1306500
     },
     {
       "symbol": "FPT",
       "name": "FPT Corp",
       "sector": "Công nghệ - Bán lẻ",
-      "price": 47750.0,
-      "change": -950.0,
-      "change_pct": -1.95,
-      "volume": 7801274
+      "price": 48700.0,
+      "change": 1000.0,
+      "change_pct": 2.1,
+      "volume": 11493500
     },
     {
       "symbol": "MWG",
       "name": "Thế Giới Di Động",
       "sector": "Công nghệ - Bán lẻ",
       "price": 70400.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "volume": 2806801
+      "change": 300.0,
+      "change_pct": 0.43,
+      "volume": 2221100
     },
     {
       "symbol": "PNJ",
       "name": "Vàng bạc PNJ",
       "sector": "Công nghệ - Bán lẻ",
-      "price": 14550.0,
-      "change": 950.0,
-      "change_pct": 6.99,
-      "volume": 15978512
+      "price": 13600.0,
+      "change": 850.0,
+      "change_pct": 6.67,
+      "volume": 10693300
     },
     {
       "symbol": "VNM",
       "name": "Vinamilk",
       "sector": "Công nghệ - Bán lẻ",
-      "price": 53800.0,
-      "change": -900.0,
-      "change_pct": -1.65,
-      "volume": 2270825
+      "price": 54700.0,
+      "change": 100.0,
+      "change_pct": 0.18,
+      "volume": 1554200
     },
     {
       "symbol": "GAS",
       "name": "PV Gas",
       "sector": "Dầu khí - Điện",
-      "price": 70000.0,
-      "change": -600.0,
-      "change_pct": -0.85,
-      "volume": 278421
+      "price": 70600.0,
+      "change": 400.0,
+      "change_pct": 0.57,
+      "volume": 527100
     },
     {
       "symbol": "PVD",
       "name": "PV Drilling",
       "sector": "Dầu khí - Điện",
-      "price": 15700.0,
-      "change": -50.0,
-      "change_pct": -0.32,
-      "volume": 5168821
+      "price": 15750.0,
+      "change": -100.0,
+      "change_pct": -0.63,
+      "volume": 2825900
     },
     {
       "symbol": "POW",
       "name": "PV Power",
       "sector": "Dầu khí - Điện",
-      "price": 13050.0,
-      "change": 300.0,
-      "change_pct": 2.35,
-      "volume": 13946447
+      "price": 12750.0,
+      "change": 50.0,
+      "change_pct": 0.39,
+      "volume": 1844800
     }
   ],
   "news": [
+    {
+      "title": "Cổ phiếu Vingroup “gánh còng lưng”, VN-Index vẫn mất 127 điểm, một chỉ số khiến có thể khiến NĐT giật mình",
+      "link": "https://cafef.vn/co-phieu-vingroup-ganh-cong-lung-vn-index-van-mat-127-diem-mot-chi-so-khien-co-the-khien-ndt-giat-minh-188261217004617255.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "17/12 01:02",
+      "timestamp": 1797444120,
+      "tags": []
+    },
+    {
+      "title": "FPT vừa đón tin vui tại nền kinh tế lớn thứ tư châu Á",
+      "link": "https://cafef.vn/fpt-vua-don-tin-vui-tai-nen-kinh-te-lon-thu-tu-chau-a-188261217003157274.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "17/12 01:01",
+      "timestamp": 1797444060,
+      "tags": [
+        "FPT"
+      ]
+    },
+    {
+      "title": "Một cổ phiếu ngân hàng bất ngờ tăng dựng đứng, sắp đón thương vụ tăng vốn kỷ lục",
+      "link": "https://cafef.vn/mot-co-phieu-ngan-hang-bat-ngo-tang-dung-dung-sap-don-thuong-vu-tang-von-ky-luc-188261217003021197.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "17/12 01:01",
+      "timestamp": 1797444060,
+      "tags": []
+    },
+    {
+      "title": "Quýt Trung Quốc đổ về Việt Nam, rẻ chưa từng có",
+      "link": "https://vnexpress.net/quyt-trung-quoc-do-ve-viet-nam-re-chua-tung-co-5156428.html",
+      "source": "VnExpress Kinh doanh",
+      "category": "Kinh tế",
+      "published": "17/12 00:04",
+      "timestamp": 1797440640,
+      "tags": []
+    },
+    {
+      "title": "Giá vàng còn dư địa tăng vượt kỳ vọng, HSBC chỉ ra một chất xúc tác quan trọng",
+      "link": "https://cafef.vn/gia-vang-con-du-dia-tang-vuot-ky-vong-hsbc-chi-ra-mot-chat-xuc-tac-quan-trong-188261216221354451.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "17/12 00:04",
+      "timestamp": 1797440640,
+      "tags": []
+    },
+    {
+      "title": "Tất cả người lao động sẽ nghỉ hưu trong năm sau cần lưu ý loạt quy định mới về BHXH, lương hưu áp dụng từ 1/3/2027",
+      "link": "https://cafef.vn/tat-ca-nguoi-lao-dong-se-nghi-huu-trong-nam-sau-can-luu-y-loat-quy-dinh-moi-ve-bhxh-luong-huu-ap-dung-tu-1-3-2027-188261216230616425.chn",
+      "source": "CafeF Kinh tế vĩ mô",
+      "category": "Kinh tế",
+      "published": "17/12 00:04",
+      "timestamp": 1797440640,
+      "tags": []
+    },
+    {
+      "title": "Khi nào thị trường chứng khoán bước vào \"sóng\" tăng mới?",
+      "link": "https://cafef.vn/khi-nao-thi-truong-chung-khoan-buoc-vao-song-tang-moi-188261216221339046.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "17/12 00:03",
+      "timestamp": 1797440580,
+      "tags": []
+    },
+    {
+      "title": "Tiếc cho đại gia Hàn Quốc",
+      "link": "https://cafef.vn/tiec-cho-dai-gia-han-quoc-188261216230301504.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "17/12 00:02",
+      "timestamp": 1797440520,
+      "tags": []
+    },
+    {
+      "title": "Dược phẩm Trung ương 3 (DP3) bị phạt 85 triệu đồng do chậm công bố thông tin",
+      "link": "https://cafef.vn/duoc-pham-trung-uong-3-dp3-bi-phat-85-trieu-dong-do-cham-cong-bo-thong-tin-188261216214434844.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "17/12 00:02",
+      "timestamp": 1797440520,
+      "tags": []
+    },
+    {
+      "title": "Cuộc đua mở rộng chuỗi bán lẻ năm 2027: MWG, FRT có gì đáng chú ý?",
+      "link": "https://cafef.vn/cuoc-dua-mo-rong-chuoi-ban-le-nam-2027-mwg-frt-co-gi-dang-chu-y-188261216213622438.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "17/12 00:01",
+      "timestamp": 1797440460,
+      "tags": []
+    },
+    {
+      "title": "'Thị trường carbon đang tập dượt như chứng khoán giai đoạn đầu'",
+      "link": "https://vnexpress.net/thi-truong-carbon-dang-tap-duot-nhu-chung-khoan-giai-doan-dau-5156969.html",
+      "source": "VnExpress Kinh doanh",
+      "category": "Kinh tế",
+      "published": "17/12 00:00",
+      "timestamp": 1797440400,
+      "tags": []
+    },
+    {
+      "title": "Cháy tiểu cảnh Giáng sinh trước tòa nhà Diamond Plaza ở TPHCM",
+      "link": "https://cafef.vn/chay-tieu-canh-giang-sinh-truoc-toa-nha-diamond-plaza-o-tphcm-188261216234352569.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "16/12 23:45",
+      "timestamp": 1797439500,
+      "tags": []
+    },
+    {
+      "title": "Thủ tướng yêu cầu hoàn thành cơ sở dữ liệu quốc gia về đất đai trong năm 2027",
+      "link": "https://cafef.vn/thu-tuong-yeu-cau-hoan-thanh-co-so-du-lieu-quoc-gia-ve-dat-dai-trong-nam-2027-188261216210418072.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "16/12 21:55",
+      "timestamp": 1797432900,
+      "tags": []
+    },
+    {
+      "title": "Chủ nhà 'kêu cứu' vì nàng thơ đến chụp ảnh suốt ngày đêm",
+      "link": "https://cafef.vn/chu-nha-keu-cuu-vi-nang-tho-den-chup-anh-suot-ngay-dem-1882612162102451.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "16/12 21:50",
+      "timestamp": 1797432600,
+      "tags": []
+    },
+    {
+      "title": "Công an TPHCM thông tin về vụ cháy tại Khu du lịch Đại Nam làm 1 người tử vong",
+      "link": "https://cafef.vn/cong-an-tphcm-thong-tin-ve-vu-chay-tai-khu-du-lich-dai-nam-lam-1-nguoi-tu-vong-188261216210325259.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "16/12 21:32",
+      "timestamp": 1797431520,
+      "tags": []
+    },
+    {
+      "title": "Nữ CEO Công ty Nhật Nam khai bị trầm cảm, muốn bán hết tài sản để khắc phục",
+      "link": "https://cafef.vn/nu-ceo-cong-ty-nhat-nam-khai-bi-tram-cam-muon-ban-het-tai-san-de-khac-phuc-188261216195517619.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "16/12 20:54",
+      "timestamp": 1797429240,
+      "tags": []
+    },
+    {
+      "title": "Hà Nội: Hoàn thành hạ tầng kỹ thuật quỹ đất tái định cư thấp tầng tại hai khu đô thị đa mục tiêu trong quý I-2027",
+      "link": "https://cafef.vn/ha-noi-hoan-thanh-ha-tang-ky-thuat-quy-dat-tai-dinh-cu-thap-tang-tai-hai-khu-do-thi-da-muc-tieu-trong-quy-i-2027-188261216200231976.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "16/12 20:34",
+      "timestamp": 1797428040,
+      "tags": [
+        "hạ tầng"
+      ]
+    },
+    {
+      "title": "Cải tạo phố cổ, khu vực Hồ Gươm: Đổi mới không gian gắn với gìn giữ hồn cốt Hà Nội",
+      "link": "https://cafef.vn/cai-tao-pho-co-khu-vuc-ho-guom-doi-moi-khong-gian-gan-voi-gin-giu-hon-cot-ha-noi-188261216200400638.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "16/12 20:26",
+      "timestamp": 1797427560,
+      "tags": []
+    },
+    {
+      "title": "Phát hiện 2 báo cáo vốn ngân sách đầu tư cao tốc 'vênh' nhau hơn 18 tỷ",
+      "link": "https://cafef.vn/phat-hien-2-bao-cao-von-ngan-sach-dau-tu-cao-toc-venh-nhau-hon-18-ty-188261216194148222.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "16/12 20:26",
+      "timestamp": 1797427560,
+      "tags": []
+    },
+    {
+      "title": "Chưa hỏi ý vợ đã nhận cọc bán nhà, người đàn ông phải chịu phạt 500 triệu đồng",
+      "link": "https://cafef.vn/chua-hoi-y-vo-da-nhan-coc-ban-nha-nguoi-dan-ong-phai-chiu-phat-500-trieu-dong-188261216193956595.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "16/12 20:20",
+      "timestamp": 1797427200,
+      "tags": []
+    },
+    {
+      "title": "TPHCM rà soát sai lệch ranh bản đồ địa chính giáp Đồng Nai",
+      "link": "https://cafef.vn/tphcm-ra-soat-sai-lech-ranh-ban-do-dia-chinh-giap-dong-nai-188261216195638647.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "16/12 20:08",
+      "timestamp": 1797426480,
+      "tags": []
+    },
+    {
+      "title": "Người phụ nữ chi 3 tỷ xây nhà cấp 4 kiểu lạ ở Phú Thọ, được khen như tiên cảnh",
+      "link": "https://cafef.vn/nguoi-phu-nu-chi-3-ty-xay-nha-cap-4-kieu-la-o-phu-tho-duoc-khen-nhu-tien-canh-18826121619580685.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "16/12 19:59",
+      "timestamp": 1797425940,
+      "tags": []
+    },
+    {
+      "title": "CDH Investments sẽ mua tối đa 10% cổ phần chuỗi điện máy tại Indonesia của MWG",
+      "link": "https://cafef.vn/cdh-investments-se-mua-toi-da-10-co-phan-chuoi-dien-may-tai-indonesia-cua-mwg-188261216195529041.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "16/12 19:55",
+      "timestamp": 1797425700,
+      "tags": []
+    },
+    {
+      "title": "Cháy dữ dội tại Khu du lịch Đại Nam",
+      "link": "https://cafef.vn/chay-du-doi-tai-khu-du-lich-dai-nam-188261216195127542.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "16/12 19:51",
+      "timestamp": 1797425460,
+      "tags": []
+    },
+    {
+      "title": "Gặp Tổng Bí thư, Chủ tịch nước Tô Lâm, Tổng thống Donald Trump bày tỏ mong muốn sớm quay lại Việt Nam",
+      "link": "https://cafef.vn/gap-tong-bi-thu-chu-tich-nuoc-to-lam-tong-thong-donald-trump-bay-to-mong-muon-som-quay-lai-viet-nam-188261216175215455.chn",
+      "source": "CafeF Kinh tế vĩ mô",
+      "category": "Kinh tế",
+      "published": "16/12 17:51",
+      "timestamp": 1797418319,
+      "tags": []
+    },
     {
       "title": "Công an yêu cầu tất cả chủ xe máy, ô tô trong danh sách sau khẩn trương nộp phạt nguội theo Nghị định 168",
       "link": "https://cafef.vn/cong-an-yeu-cau-tat-ca-chu-xe-may-o-to-trong-danh-sach-sau-khan-truong-nop-phat-nguoi-theo-nghi-dinh-168-188261216162640817.chn",
@@ -334,15 +572,6 @@
       "category": "Chứng khoán",
       "published": "16/12 17:45",
       "timestamp": 1797417900,
-      "tags": []
-    },
-    {
-      "title": "BĐS Nhật Nam lừa 5.000 tỷ đồng của 43.361 nhà đầu tư",
-      "link": "https://cafef.vn/bds-nhat-nam-lua-5000-ty-dong-cua-43361-nha-dau-tu-188261216152253551.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "16/12 17:23",
-      "timestamp": 1797416580,
       "tags": []
     },
     {
@@ -364,15 +593,6 @@
       "tags": []
     },
     {
-      "title": "Hà Nội chi hơn 2.151 tỉ đồng làm đường Cổ Linh trên cao",
-      "link": "https://cafef.vn/ha-noi-chi-hon-2151-ti-dong-lam-duong-co-linh-tren-cao-188261216160237305.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "16/12 17:05",
-      "timestamp": 1797415500,
-      "tags": []
-    },
-    {
       "title": "Tin vui cho tất cả cá nhân, hộ kinh doanh, doanh nghiệp có doanh thu dưới 10 tỷ đồng",
       "link": "https://cafef.vn/tin-vui-cho-tat-ca-ca-nhan-ho-kinh-doanh-doanh-nghiep-co-doanh-thu-duoi-10-ty-dong-18826121617053662.chn",
       "source": "CafeF Kinh tế vĩ mô",
@@ -391,27 +611,6 @@
       "tags": []
     },
     {
-      "title": "Thành phố sở hữu siêu sân bay 16 tỷ USD sẽ có thêm 2 dự án 18,3 tỷ USD, quy mô 1.250ha",
-      "link": "https://cafef.vn/thanh-pho-so-huu-sieu-san-bay-16-ty-usd-se-co-them-2-du-an-183-ty-usd-quy-mo-1250ha-188261216162215576.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "16/12 17:00",
-      "timestamp": 1797415200,
-      "tags": []
-    },
-    {
-      "title": "Thứ trưởng Bộ Xây dựng nói yếu tố quan trọng cho thị trường bất động sản",
-      "link": "https://cafef.vn/thu-truong-bo-xay-dung-noi-yeu-to-quan-trong-cho-thi-truong-bat-dong-san-18826121616052209.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "16/12 16:59",
-      "timestamp": 1797415140,
-      "tags": [
-        "xây dựng",
-        "bất động sản"
-      ]
-    },
-    {
       "title": "Tự doanh CTCK bán ròng gần 200 tỷ, một mã bị \"xả\" gần 10 triệu cổ phiếu",
       "link": "https://cafef.vn/tu-doanh-ctck-ban-rong-gan-200-ty-mot-ma-bi-xa-gan-10-trieu-co-phieu-188261216163626547.chn",
       "source": "CafeF Thị trường CK",
@@ -421,8 +620,8 @@
       "tags": []
     },
     {
-      "title": "Năng suất lao động người Việt cao gấp đôi sau 15 năm",
-      "link": "https://vnexpress.net/nang-suat-lao-dong-nguoi-viet-cao-gap-doi-sau-15-nam-5156879.html",
+      "title": "Năng suất lao động người Việt tăng gấp đôi nhưng thu nhập không theo kịp",
+      "link": "https://vnexpress.net/nang-suat-lao-dong-nguoi-viet-tang-gap-doi-nhung-thu-nhap-khong-theo-kip-5156879.html",
       "source": "VnExpress Kinh doanh",
       "category": "Kinh tế",
       "published": "16/12 16:33",
@@ -439,68 +638,12 @@
       "tags": []
     },
     {
-      "title": "Hà Nội đề xuất kiểm soát chiều cao các công trình ven Hồ Tây",
-      "link": "https://cafef.vn/ha-noi-de-xuat-kiem-soat-chieu-cao-cac-cong-trinh-ven-ho-tay-188261216160755982.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "16/12 16:22",
-      "timestamp": 1797412920,
-      "tags": []
-    },
-    {
-      "title": "Vì sao ca sĩ Khánh Phương được triệu tập đến phiên tòa xử cựu CEO Công ty Nhật Nam?",
-      "link": "https://cafef.vn/vi-sao-ca-si-khanh-phuong-duoc-trieu-tap-den-phien-toa-xu-cuu-ceo-cong-ty-nhat-nam-188261216151128941.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "16/12 16:21",
-      "timestamp": 1797412860,
-      "tags": []
-    },
-    {
-      "title": "Tỉnh \"sát vách\" Hà Nội đón gần 20 tỷ USD vốn FDI trong 11 tháng, ông lớn BĐS công nghiệp nâng chuẩn hạ tầng đón dòng vốn đầu tư thế hệ mới",
-      "link": "https://cafef.vn/tinh-sat-vach-ha-noi-don-gan-20-ty-usd-von-fdi-trong-11-thang-ong-lon-bds-cong-nghiep-nang-chuan-ha-tang-don-dong-von-dau-tu-the-he-moi-188261216161610466.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "16/12 16:16",
-      "timestamp": 1797412560,
-      "tags": [
-        "hạ tầng"
-      ]
-    },
-    {
-      "title": "Núi Bà Đen tổ chức chợ lá và chuẩn bị 6 chỉ vàng để đón vị khách thứ 6 triệu",
-      "link": "https://cafef.vn/nui-ba-den-to-chuc-cho-la-va-chuan-bi-6-chi-vang-de-don-vi-khach-thu-6-trieu-188261216150938438.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "16/12 16:13",
-      "timestamp": 1797412380,
-      "tags": []
-    },
-    {
       "title": "Bất ngờ Chủ tịch, Tổng Giám đốc BIDV, Vietcombank, Agribank, VietinBank... và CEO các công ty chứng khoán, tài chính cùng học tại một Đại học top đầu",
       "link": "https://cafef.vn/bat-ngo-chu-tich-tong-giam-doc-bidv-vietcombank-agribank-vietinbank-va-ceo-cac-cong-ty-chung-khoan-tai-chinh-cung-hoc-tai-mot-dai-hoc-top-dau-188261216133856912.chn",
       "source": "CafeF Thị trường CK",
       "category": "Chứng khoán",
       "published": "16/12 16:06",
       "timestamp": 1797411960,
-      "tags": []
-    },
-    {
-      "title": "Sân bay Phú Quốc đón 7,6 triệu lượt khách từ khi Sun Group vận hành",
-      "link": "https://vnexpress.net/san-bay-phu-quoc-don-7-6-trieu-luot-khach-tu-khi-sun-group-van-hanh-5156856.html",
-      "source": "VnExpress Kinh doanh",
-      "category": "Kinh tế",
-      "published": "16/12 16:00",
-      "timestamp": 1797411600,
-      "tags": []
-    },
-    {
-      "title": "Giá vàng 9999 DOJI hôm nay 16/12/2026 bao nhiêu 1 chỉ?",
-      "link": "https://cafef.vn/gia-vang-9999-doji-hom-nay-16-12-2026-bao-nhieu-1-chi-188261216150227032.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "16/12 16:00",
-      "timestamp": 1797411600,
       "tags": []
     },
     {
@@ -513,57 +656,12 @@
       "tags": []
     },
     {
-      "title": "Giá vàng 9999 SJC hôm nay 16/12/2026 bao nhiêu 1 chỉ?",
-      "link": "https://cafef.vn/gia-vang-9999-sjc-hom-nay-16-12-2026-bao-nhieu-1-chi-188261216150309037.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "16/12 15:58",
-      "timestamp": 1797411480,
-      "tags": []
-    },
-    {
-      "title": "Đúng 4 ngày nữa, Việt Nam khởi công cao tốc 82,5km, tổng vốn 29.300 tỷ đồng: Liên danh Đèo Cả đảm nhận gói thầu EPC hơn 26.000 tỷ đồng",
-      "link": "https://cafef.vn/dung-4-ngay-nua-viet-nam-khoi-cong-cao-toc-825km-tong-von-29300-ty-dong-lien-danh-deo-ca-dam-nhan-goi-thau-epc-hon-26000-ty-dong-188261216155545507.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "16/12 15:55",
-      "timestamp": 1797411300,
-      "tags": []
-    },
-    {
       "title": "Phát hiện chấn động ngoài khơi Việt Nam sau mũi khoan sâu hơn 4.265m",
       "link": "https://cafef.vn/phat-hien-chan-dong-ngoai-khoi-viet-nam-sau-mui-khoan-sau-hon-4265m-188261216153333427.chn",
       "source": "CafeF Kinh tế vĩ mô",
       "category": "Kinh tế",
       "published": "16/12 15:48",
       "timestamp": 1797410880,
-      "tags": []
-    },
-    {
-      "title": "Phiên 16/12: Khối ngoại bán ròng gần 600 tỷ đồng trên HOSE, \"xả\" mạnh hai mã bluechips",
-      "link": "https://cafef.vn/phien-16-12-khoi-ngoai-ban-rong-gan-600-ty-dong-tren-hose-xa-manh-hai-ma-bluechips-188261216154613799.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "16/12 15:46",
-      "timestamp": 1797410760,
-      "tags": []
-    },
-    {
-      "title": "Ông Donald Trump tại G20: Từ chai nước 3 USD nhãn Trump, cách tỷ phú nhìn ra cơ hội kiếm tiền",
-      "link": "https://cafef.vn/ong-donald-trump-tai-g20-tu-chai-nuoc-3-usd-nhan-trump-cach-ty-phu-nhin-ra-co-hoi-kiem-tien-188261216144445398.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "16/12 15:40",
-      "timestamp": 1797410400,
-      "tags": []
-    },
-    {
-      "title": "Di dời 3 hộ dân cuối cùng khỏi chung cư nguy hiểm cấp D ở Nghệ An",
-      "link": "https://cafef.vn/di-doi-3-ho-dan-cuoi-cung-khoi-chung-cu-nguy-hiem-cap-d-o-nghe-an-188261216144557469.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "16/12 15:33",
-      "timestamp": 1797409980,
       "tags": []
     },
     {
@@ -576,59 +674,12 @@
       "tags": []
     },
     {
-      "title": "Chủ tịch UBND TPHCM Lê Quốc Phong: Quyết tâm khởi công 5 tuyến metro trong năm 2027",
-      "link": "https://cafef.vn/chu-tich-ubnd-tphcm-le-quoc-phong-quyet-tam-khoi-cong-5-tuyen-metro-trong-nam-2027-188261216144632243.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "16/12 15:32",
-      "timestamp": 1797409920,
-      "tags": []
-    },
-    {
-      "title": "Lộ diện 2 cổ phiếu ngân hàng hiếm hoi hút tiền khối ngoại trong năm bán ròng kỷ lục",
-      "link": "https://cafef.vn/lo-dien-2-co-phieu-ngan-hang-hiem-hoi-hut-tien-khoi-ngoai-trong-nam-ban-rong-ky-luc-188261216152433064.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "16/12 15:30",
-      "timestamp": 1797409800,
-      "tags": []
-    },
-    {
-      "title": "SSI thu xếp thành công khoản vay quốc tế 15 triệu USD giữa Camimex Group và Proparco",
-      "link": "https://cafef.vn/ssi-thu-xep-thanh-cong-khoan-vay-quoc-te-15-trieu-usd-giua-camimex-group-va-proparco-188261216123856992.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "16/12 15:30",
-      "timestamp": 1797409800,
-      "tags": [
-        "SSI"
-      ]
-    },
-    {
       "title": "Một thành phố đặt mục tiêu hút 5 tỷ USD vốn FDI, tiến tới trở thành trung tâm tài chính quốc tế và logistics của Đông Nam Á",
       "link": "https://cafef.vn/mot-thanh-pho-dat-muc-tieu-hut-5-ty-usd-von-fdi-tien-toi-tro-thanh-trung-tam-tai-chinh-quoc-te-va-logistics-cua-dong-nam-a-188261216143239881.chn",
       "source": "CafeF Kinh tế vĩ mô",
       "category": "Kinh tế",
       "published": "16/12 15:30",
       "timestamp": 1797409800,
-      "tags": []
-    },
-    {
-      "title": "VanEck và Xtrackers sắp cơ cấu danh mục: NVL được mua mạnh, SHB và VCI đối mặt áp lực bán triệu cổ phiếu",
-      "link": "https://cafef.vn/vaneck-va-xtrackers-sap-co-cau-danh-muc-nvl-duoc-mua-manh-shb-va-vci-doi-mat-ap-luc-ban-trieu-co-phieu-188261216152809385.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "16/12 15:29",
-      "timestamp": 1797409740,
-      "tags": []
-    },
-    {
-      "title": "Giá vàng PNJ tiếp tục gây \"sốc\"",
-      "link": "https://cafef.vn/gia-vang-pnj-tiep-tuc-gay-soc-188261216151948058.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "16/12 15:22",
-      "timestamp": 1797409320,
       "tags": []
     },
     {
@@ -641,57 +692,12 @@
       "tags": []
     },
     {
-      "title": "Bộ Nội vụ thông tin đề án cải cách tiền lương, thu nhập bình quân người lao động",
-      "link": "https://cafef.vn/bo-noi-vu-thong-tin-de-an-cai-cach-tien-luong-thu-nhap-binh-quan-nguoi-lao-dong-188261216150702001.chn",
-      "source": "CafeF Kinh tế vĩ mô",
-      "category": "Kinh tế",
-      "published": "16/12 15:06",
-      "timestamp": 1797408360,
-      "tags": []
-    },
-    {
-      "title": "Agribank hỗ trợ 30 tỷ đồng xây nhà văn hóa cho đồng bào Cơ Tu",
-      "link": "https://vnexpress.net/agribank-ho-tro-30-ty-dong-xay-nha-van-hoa-cho-dong-bao-co-tu-5156825.html",
-      "source": "VnExpress Kinh doanh",
-      "category": "Kinh tế",
-      "published": "16/12 15:00",
-      "timestamp": 1797408000,
-      "tags": []
-    },
-    {
-      "title": "Lý do lùi tăng phí cao tốc Hà Nội - Hải Phòng",
-      "link": "https://cafef.vn/ly-do-lui-tang-phi-cao-toc-ha-noi-hai-phong-188261216143852301.chn",
-      "source": "CafeF Kinh tế vĩ mô",
-      "category": "Kinh tế",
-      "published": "16/12 14:38",
-      "timestamp": 1797406680,
-      "tags": []
-    },
-    {
       "title": "Brazil, Canada, Mexico bắt tay trước sức ép thuế quan Mỹ",
       "link": "https://vnexpress.net/brazil-canada-mexico-bat-tay-truoc-suc-ep-thue-quan-my-5156617.html",
       "source": "VnExpress Kinh doanh",
       "category": "Kinh tế",
       "published": "16/12 14:17",
       "timestamp": 1797405464,
-      "tags": []
-    },
-    {
-      "title": "FTSE Russell vừa bất ngờ \"sửa\" số liệu chứng khoán Việt Nam, một chỉ tiêu gấp hơn 4 lần",
-      "link": "https://cafef.vn/ftse-russell-vua-bat-ngo-sua-so-lieu-chung-khoan-viet-nam-mot-chi-tieu-gap-hon-4-lan-188261216140950968.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "16/12 14:09",
-      "timestamp": 1797404940,
-      "tags": []
-    },
-    {
-      "title": "Nhà đầu tư tranh nhau mua cổ phiếu IPO của công ty sản xuất quạt, lượng đăng ký gấp 133 lần chào bán",
-      "link": "https://cafef.vn/nha-dau-tu-tranh-nhau-mua-co-phieu-ipo-cua-cong-ty-san-xuat-quat-luong-dang-ky-gap-133-lan-chao-ban-188261216133752535.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "16/12 13:37",
-      "timestamp": 1797403020,
       "tags": []
     },
     {
