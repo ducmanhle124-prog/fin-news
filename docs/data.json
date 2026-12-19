@@ -1,5 +1,5 @@
 {
-  "updated_at": "22:22:31 19/12/2026",
+  "updated_at": "02:13:52 20/12/2026",
   "stocks": [
     {
       "symbol": "CTD",
@@ -327,6 +327,60 @@
     }
   ],
   "news": [
+    {
+      "title": "5 lưu ý khi canh mua cổ phiếu giữa lúc thị trường rung lắc",
+      "link": "https://vnexpress.net/5-luu-y-khi-canh-mua-co-phieu-giua-luc-thi-truong-rung-lac-5157826.html",
+      "source": "VnExpress Kinh doanh",
+      "category": "Kinh tế",
+      "published": "20/12 00:13",
+      "timestamp": 1797700423,
+      "tags": []
+    },
+    {
+      "title": "Chứng khoán Việt Nam đang \"rẻ\" đến mức nào?",
+      "link": "https://cafef.vn/chung-khoan-viet-nam-dang-re-den-muc-nao-188261219224241234.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "20/12 00:06",
+      "timestamp": 1797699960,
+      "tags": []
+    },
+    {
+      "title": "Quỹ vàng lớn nhất thế giới bất ngờ mạnh tay gom 14 tấn vàng trong một ngày, lớn nhất 15 tháng",
+      "link": "https://cafef.vn/quy-vang-lon-nhat-the-gioi-bat-ngo-manh-tay-gom-14-tan-vang-trong-mot-ngay-lon-nhat-15-thang-188261219231659999.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "20/12 00:03",
+      "timestamp": 1797699780,
+      "tags": []
+    },
+    {
+      "title": "Đối thủ một thời của Hòa Phát công bố thông tin quan trọng liên quan đến thủ tục phá sản",
+      "link": "https://cafef.vn/doi-thu-mot-thoi-cua-hoa-phat-cong-bo-thong-tin-quan-trong-lien-quan-den-thu-tuc-pha-san-188261219224113126.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "20/12 00:03",
+      "timestamp": 1797699780,
+      "tags": []
+    },
+    {
+      "title": "Chủ tịch VNDirect Phạm Minh Hương: Hầu như những người bám bảng giá và nhìn bảng giá là những người mất tiền nhiều nhất",
+      "link": "https://cafef.vn/chu-tich-vndirect-pham-minh-huong-hau-nhu-nhung-nguoi-bam-bang-gia-va-nhin-bang-gia-la-nhung-nguoi-mat-tien-nhieu-nhat-188261219223439726.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "20/12 00:02",
+      "timestamp": 1797699720,
+      "tags": []
+    },
+    {
+      "title": "Lịch chốt quyền cổ tức tuần 21-25/12: Cổ tức tiền mặt cao nhất hơn 241%",
+      "link": "https://cafef.vn/lich-chot-quyen-co-tuc-tuan-21-25-12-co-tuc-tien-mat-cao-nhat-hon-241-188261219222749461.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "20/12 00:01",
+      "timestamp": 1797699660,
+      "tags": []
+    },
     {
       "title": "Nghịch lý 81 tỷ USD phải thu của Nvidia: Khi Big Tech phải mua chip AI 'trả góp' 1 năm vì...thiếu điện",
       "link": "https://cafef.vn/nghich-ly-81-ty-usd-phai-thu-cua-nvidia-khi-big-tech-phai-mua-chip-ai-tra-gop-1-nam-vithieu-dien-188261219221016531.chn",
@@ -683,68 +737,12 @@
       "tags": []
     },
     {
-      "title": "Becamex Group chốt quyền phát hành gần 145 triệu cổ phiếu trả cổ tức",
-      "link": "https://cafef.vn/becamex-group-chot-quyen-phat-hanh-gan-145-trieu-co-phieu-tra-co-tuc-188261219090519849.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "19/12 10:09",
-      "timestamp": 1797649740,
-      "tags": []
-    },
-    {
-      "title": "FPT Telecom được vinh danh tại hai giải thưởng Marketing năm 2026",
-      "link": "https://vnexpress.net/fpt-telecom-duoc-vinh-danh-tai-hai-giai-thuong-marketing-nam-2026-5157850.html",
-      "source": "VnExpress Kinh doanh",
-      "category": "Kinh tế",
-      "published": "19/12 10:00",
-      "timestamp": 1797649200,
-      "tags": [
-        "FPT"
-      ]
-    },
-    {
       "title": "Hãng hàng không của bầu Hiển muốn tăng lên 30 tàu bay năm sau",
       "link": "https://vnexpress.net/hang-hang-khong-cua-bau-hien-muon-tang-len-30-tau-bay-nam-sau-5157844.html",
       "source": "VnExpress Kinh doanh",
       "category": "Kinh tế",
       "published": "19/12 09:52",
       "timestamp": 1797648772,
-      "tags": []
-    },
-    {
-      "title": "Vietnam Airlines thuê thêm 2 máy bay, bổ sung 90.000 ghế dịp Tết Nguyên đán",
-      "link": "https://cafef.vn/vietnam-airlines-thue-them-2-may-bay-bo-sung-90000-ghe-dip-tet-nguyen-dan-188261219090817137.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "19/12 09:10",
-      "timestamp": 1797646200,
-      "tags": []
-    },
-    {
-      "title": "Chứng khoán LPS đã giải ngân hơn gần 4.200 tỷ đồng vốn huy động từ đợt IPO",
-      "link": "https://cafef.vn/chung-khoan-lps-da-giai-ngan-hon-gan-4200-ty-dong-von-huy-dong-tu-dot-ipo-188261219090452823.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "19/12 09:09",
-      "timestamp": 1797646140,
-      "tags": []
-    },
-    {
-      "title": "Bà chủ Công ty Nhật Nam và 2 Phó tổng giám đốc bị đề nghị án tù chung thân",
-      "link": "https://cafef.vn/ba-chu-cong-ty-nhat-nam-va-2-pho-tong-giam-doc-bi-de-nghi-an-tu-chung-than-188261219090221865.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "19/12 09:03",
-      "timestamp": 1797645780,
-      "tags": []
-    },
-    {
-      "title": "Hãng bay của tỷ phú Nguyễn Thị Phương Thảo tuyển người: Không phải tiếp viên vẫn yêu cầu ngoại hình ưa nhìn, cao từ 1m58, xét cả chỉ số hình thể",
-      "link": "https://cafef.vn/hang-bay-cua-ty-phu-nguyen-thi-phuong-thao-tuyen-nguoi-khong-phai-tiep-vien-van-yeu-cau-ngoai-hinh-ua-nhin-cao-tu-1m58-xet-ca-chi-so-hinh-the-188261219083141468.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "19/12 08:31",
-      "timestamp": 1797643860,
       "tags": []
     },
     {
