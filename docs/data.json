@@ -1,5 +1,5 @@
 {
-  "updated_at": "16:52:29 19/12/2026",
+  "updated_at": "22:22:31 19/12/2026",
   "stocks": [
     {
       "symbol": "CTD",
@@ -90,6 +90,15 @@
       "change": -450.0,
       "change_pct": -3.46,
       "volume": 496700
+    },
+    {
+      "symbol": "KSB",
+      "name": "Khoáng sản Bình Dương",
+      "sector": "Vật liệu",
+      "price": 11450.0,
+      "change": -250.0,
+      "change_pct": -2.14,
+      "volume": 383600
     },
     {
       "symbol": "BMP",
@@ -319,6 +328,161 @@
   ],
   "news": [
     {
+      "title": "Nghịch lý 81 tỷ USD phải thu của Nvidia: Khi Big Tech phải mua chip AI 'trả góp' 1 năm vì...thiếu điện",
+      "link": "https://cafef.vn/nghich-ly-81-ty-usd-phai-thu-cua-nvidia-khi-big-tech-phai-mua-chip-ai-tra-gop-1-nam-vithieu-dien-188261219221016531.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "19/12 22:10",
+      "timestamp": 1797693000,
+      "tags": []
+    },
+    {
+      "title": "Một tập đoàn góp phần giải \"bài toán\" quan trọng liên quan tới hàng triệu người ở Việt Nam",
+      "link": "https://cafef.vn/mot-tap-doan-gop-phan-giai-bai-toan-quan-trong-lien-quan-toi-hang-trieu-nguoi-o-viet-nam-188261219210449404.chn",
+      "source": "CafeF Kinh tế vĩ mô",
+      "category": "Kinh tế",
+      "published": "19/12 21:30",
+      "timestamp": 1797690600,
+      "tags": []
+    },
+    {
+      "title": "Vì sao 5 người trong vụ cháy nhà ở Cần Thơ không thoát được dù có hai lối ra?",
+      "link": "https://cafef.vn/vi-sao-5-nguoi-trong-vu-chay-nha-o-can-tho-khong-thoat-duoc-du-co-hai-loi-ra-188261219192732552.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "19/12 20:27",
+      "timestamp": 1797686820,
+      "tags": []
+    },
+    {
+      "title": "Nutifood sở hữu thương hiệu dinh dưỡng Mỹ",
+      "link": "https://vnexpress.net/nutifood-so-huu-thuong-hieu-dinh-duong-my-5158012.html",
+      "source": "VnExpress Kinh doanh",
+      "category": "Kinh tế",
+      "published": "19/12 19:30",
+      "timestamp": 1797683400,
+      "tags": []
+    },
+    {
+      "title": "Bỏ kế hoạch di dời 2.000 hộ dân, Huế lý giải xây cầu vượt sông Hương",
+      "link": "https://cafef.vn/bo-ke-hoach-di-doi-2000-ho-dan-hue-ly-giai-xay-cau-vuot-song-huong-188261219192443908.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "19/12 19:24",
+      "timestamp": 1797683040,
+      "tags": []
+    },
+    {
+      "title": "Nam Tân Uyên (NTC) có hơn 5.200 tỷ đồng doanh thu chờ ghi nhận, lợi nhuận năm 2027 dự báo tăng 23%",
+      "link": "https://cafef.vn/nam-tan-uyen-ntc-co-hon-5200-ty-dong-doanh-thu-cho-ghi-nhan-loi-nhuan-nam-2027-du-bao-tang-23-188261219104744082.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "19/12 18:49",
+      "timestamp": 1797680940,
+      "tags": []
+    },
+    {
+      "title": "Giá vàng hôm nay 19/12 tại SJC, PNJ, Bảo Tín Mạnh Hải, Phú Quý và Mi Hồng…: Mất mốc đỉnh tuần",
+      "link": "https://cafef.vn/gia-vang-hom-nay-19-12-tai-sjc-pnj-bao-tin-manh-hai-phu-quy-va-mi-hong-mat-moc-dinh-tuan-188261219105420495.chn",
+      "source": "CafeF Thị trường CK",
+      "category": "Chứng khoán",
+      "published": "19/12 18:48",
+      "timestamp": 1797680880,
+      "tags": []
+    },
+    {
+      "title": "Cận cảnh công an khám nghiệm từng chi tiết vụ cháy khiến 5 người chết ở Cần Thơ",
+      "link": "https://cafef.vn/can-canh-cong-an-kham-nghiem-tung-chi-tiet-vu-chay-khien-5-nguoi-chet-o-can-tho-188261219171154671.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "19/12 18:11",
+      "timestamp": 1797678660,
+      "tags": []
+    },
+    {
+      "title": "FPT khởi công tổ hợp giáo dục quy mô gần 4.000 học sinh, sinh viên tại Quảng Trị",
+      "link": "https://cafef.vn/fpt-khoi-cong-to-hop-giao-duc-quy-mo-gan-4000-hoc-sinh-sinh-vien-tai-quang-tri-188261219165717028.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "19/12 18:00",
+      "timestamp": 1797678000,
+      "tags": [
+        "FPT"
+      ]
+    },
+    {
+      "title": "Thông tin mới về việc Vingroup khởi kiện Nguyễn Văn Đài",
+      "link": "https://cafef.vn/thong-tin-moi-ve-viec-vingroup-khoi-kien-nguyen-van-dai-188261219165544002.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "19/12 17:55",
+      "timestamp": 1797677700,
+      "tags": []
+    },
+    {
+      "title": "Trung Quốc đổi quy định ghi nhãn, hàng Việt có thể phải sửa bao bì",
+      "link": "https://vnexpress.net/trung-quoc-doi-quy-dinh-ghi-nhan-hang-viet-co-the-phai-sua-bao-bi-5157858.html",
+      "source": "VnExpress Kinh doanh",
+      "category": "Kinh tế",
+      "published": "19/12 17:48",
+      "timestamp": 1797677300,
+      "tags": []
+    },
+    {
+      "title": "Khởi công Khu công nghiệp Yên Sơn vốn đầu tư hơn 2.100 tỷ đồng ở Bắc Ninh",
+      "link": "https://cafef.vn/khoi-cong-khu-cong-nghiep-yen-son-von-dau-tu-hon-2100-ty-dong-o-bac-ninh-188261219172629576.chn",
+      "source": "CafeF Kinh tế vĩ mô",
+      "category": "Kinh tế",
+      "published": "19/12 17:30",
+      "timestamp": 1797676200,
+      "tags": []
+    },
+    {
+      "title": "Biệt thự 3 tầng của vợ chồng Thành Chung ở Hà Nội ngập tràn không khí giáng sinh",
+      "link": "https://cafef.vn/biet-thu-3-tang-cua-vo-chong-thanh-chung-o-ha-noi-ngap-tran-khong-khi-giang-sinh-188261217203155987.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "19/12 17:28",
+      "timestamp": 1797676080,
+      "tags": []
+    },
+    {
+      "title": "Vingroup khai trương quần thể nghỉ dưỡng khoáng nóng Vinpearl Tuyên Quang",
+      "link": "https://cafef.vn/vingroup-khai-truong-quan-the-nghi-duong-khoang-nong-vinpearl-tuyen-quang-188261219171419209.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "19/12 17:14",
+      "timestamp": 1797675240,
+      "tags": []
+    },
+    {
+      "title": "Thái Nguyên khởi công 3 dự án hơn 3.000 tỷ đồng",
+      "link": "https://cafef.vn/thai-nguyen-khoi-cong-3-du-an-hon-3000-ty-dong-188261219160357658.chn",
+      "source": "CafeF Kinh tế vĩ mô",
+      "category": "Kinh tế",
+      "published": "19/12 17:03",
+      "timestamp": 1797674580,
+      "tags": []
+    },
+    {
+      "title": "Taseco Land khởi công khu công nghiệp hơn 154 ha, vốn 2.157 tỷ đồng tại thành phố được loạt ông lớn công nghệ toàn cầu Apple, NVIDIA, Samsung, Tesla, OpenAI tìm về đầu tư",
+      "link": "https://cafef.vn/taseco-land-khoi-cong-khu-cong-nghiep-hon-154-ha-von-2157-ty-dong-tai-thanh-pho-duoc-loat-ong-lon-cong-nghe-toan-cau-apple-nvidia-samsung-tesla-openai-tim-ve-dau-tu-188261219170231583.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "19/12 17:02",
+      "timestamp": 1797674520,
+      "tags": []
+    },
+    {
+      "title": "Huế tìm cách khơi thông gần 1.000 căn nhà tồn đọng tại các khu đô thị mới",
+      "link": "https://cafef.vn/hue-tim-cach-khoi-thong-gan-1000-can-nha-ton-dong-tai-cac-khu-do-thi-moi-188261219170157635.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "19/12 17:01",
+      "timestamp": 1797674460,
+      "tags": []
+    },
+    {
       "title": "Việt Nam sắp \"hồi sinh\" một sân bay suốt 22 năm không có chuyến bay nào, cần 5.260 tỷ đồng đầu tư: Quy hoạch hơn 544ha, có thể khai thác máy bay Airbus A320, A321",
       "link": "https://cafef.vn/viet-nam-sap-hoi-sinh-mot-san-bay-suot-22-nam-khong-co-chuyen-bay-nao-can-5260-ty-dong-dau-tu-quy-hoach-hon-544ha-co-the-khai-thac-may-bay-airbus-a320-a321-188261219154127722.chn",
       "source": "CafeF BĐS",
@@ -382,17 +546,6 @@
       "tags": []
     },
     {
-      "title": "Coteccons, Vinaconex, Đèo Cả, CII: Doanh nghiệp nào thắng lớn khi đầu tư hạ tầng tăng tốc?",
-      "link": "https://cafef.vn/coteccons-vinaconex-deo-ca-cii-doanh-nghiep-nao-thang-lon-khi-dau-tu-ha-tang-tang-toc-188261216142731623.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "19/12 15:59",
-      "timestamp": 1797670740,
-      "tags": [
-        "hạ tầng"
-      ]
-    },
-    {
       "title": "Công an TP Hà Nội khởi công xây dựng 17 trụ sở làm việc cấp xã",
       "link": "https://cafef.vn/cong-an-tp-ha-noi-khoi-cong-xay-dung-17-tru-so-lam-viec-cap-xa-188261219154322489.chn",
       "source": "CafeF Kinh tế vĩ mô",
@@ -401,46 +554,6 @@
       "timestamp": 1797670740,
       "tags": [
         "xây dựng"
-      ]
-    },
-    {
-      "title": "Thua lỗ chứng khoán, Giám đốc Sài Gòn House kêu gọi góp vốn mua đất để trả nợ",
-      "link": "https://cafef.vn/thua-lo-chung-khoan-giam-doc-sai-gon-house-keu-goi-gop-von-mua-dat-de-tra-no-188261219152806074.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "19/12 15:57",
-      "timestamp": 1797670620,
-      "tags": []
-    },
-    {
-      "title": "Chờ bắt đáy bất động sản: 63% người mua tin rằng đây là thời điểm \"vàng\" để bắt đáy",
-      "link": "https://cafef.vn/cho-bat-day-bat-dong-san-63-nguoi-mua-tin-rang-day-la-thoi-diem-vang-de-bat-day-188261219154005182.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "19/12 15:39",
-      "timestamp": 1797669540,
-      "tags": [
-        "bất động sản"
-      ]
-    },
-    {
-      "title": "Việt Nam có hòn đảo núi lửa triệu năm tuổi, cách đất liền 40km vừa lên đô thị loại III: Quy hoạch sân bay 4C, cáp treo nối 2 đảo, dự kiến cần 76.657 tỷ đồng phát triển",
-      "link": "https://cafef.vn/viet-nam-co-hon-dao-nui-lua-trieu-nam-tuoi-cach-dat-lien-40km-vua-len-do-thi-loai-iii-quy-hoach-san-bay-4c-cap-treo-noi-2-dao-du-kien-can-76657-ty-dong-phat-trien-188261219153742279.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "19/12 15:37",
-      "timestamp": 1797669420,
-      "tags": []
-    },
-    {
-      "title": "Công ty thép hơn 10.000 tỷ bị yêu cầu mở thủ tục phá sản",
-      "link": "https://cafef.vn/cong-ty-thep-hon-10000-ty-bi-yeu-cau-mo-thu-tuc-pha-san-188261219142825458.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "19/12 15:28",
-      "timestamp": 1797668880,
-      "tags": [
-        "thép"
       ]
     },
     {
@@ -453,30 +566,12 @@
       "tags": []
     },
     {
-      "title": "Vụ cháy dãy nhà ở Cần Thơ, tìm thấy thi thể 5 người trong một gia đình",
-      "link": "https://cafef.vn/vu-chay-day-nha-o-can-tho-tim-thay-thi-the-5-nguoi-trong-mot-gia-dinh-188261219142956562.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "19/12 15:14",
-      "timestamp": 1797668040,
-      "tags": []
-    },
-    {
       "title": "MB mở văn phòng đại diện tại Singapore",
       "link": "https://vnexpress.net/mb-mo-van-phong-dai-dien-tai-singapore-5157957.html",
       "source": "VnExpress Kinh doanh",
       "category": "Kinh tế",
       "published": "19/12 15:00",
       "timestamp": 1797667200,
-      "tags": []
-    },
-    {
-      "title": "7 cây cầu vượt sông Hồng: Tiến độ giữa các dự án còn khoảng cách đáng kể",
-      "link": "https://cafef.vn/7-cay-cau-vuot-song-hong-tien-do-giua-cac-du-an-con-khoang-cach-dang-ke-188261219135912007.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "19/12 14:58",
-      "timestamp": 1797667080,
       "tags": []
     },
     {
@@ -534,24 +629,6 @@
       "tags": []
     },
     {
-      "title": "Xét xử Chủ tịch Công ty Nhật Nam: Phó Tổng giám đốc khai chức danh “tự phong”, bị hại kể chuyện mất tiền tỷ",
-      "link": "https://cafef.vn/xet-xu-chu-tich-cong-ty-nhat-nam-pho-tong-giam-doc-khai-chuc-danh-tu-phong-bi-hai-ke-chuyen-mat-tien-ty-188261217120442571.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "19/12 12:55",
-      "timestamp": 1797659700,
-      "tags": []
-    },
-    {
-      "title": "Làm sao nhà ở xã hội đến đúng người cần?",
-      "link": "https://cafef.vn/lam-sao-nha-o-xa-hoi-den-dung-nguoi-can-188261219094855185.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "19/12 12:48",
-      "timestamp": 1797659280,
-      "tags": []
-    },
-    {
       "title": "Đề xuất casino không được tự ý giảm giá, tặng vé vào chơi",
       "link": "https://vnexpress.net/de-xuat-casino-khong-duoc-tu-y-giam-gia-tang-ve-vao-choi-5157880.html",
       "source": "VnExpress Kinh doanh",
@@ -588,32 +665,12 @@
       "tags": []
     },
     {
-      "title": "Trước ngày 31/12/2026, tất cả người dân tham gia BHYT nên kiểm tra ngay thông tin sau trên VssID, VNeID",
-      "link": "https://cafef.vn/truoc-ngay-31-12-2026-tat-ca-nguoi-dan-tham-gia-bhyt-nen-kiem-tra-ngay-thong-tin-sau-tren-vssid-vneid-188261219092822901.chn",
-      "source": "CafeF Kinh tế vĩ mô",
-      "category": "Kinh tế",
-      "published": "19/12 10:27",
-      "timestamp": 1797650820,
-      "tags": [
-        "SSI"
-      ]
-    },
-    {
       "title": "Vốn hóa Anthropic lần đầu vượt 2.000 tỷ USD",
       "link": "https://vnexpress.net/von-hoa-anthropic-lan-dau-vuot-2-000-ty-usd-5157855.html",
       "source": "VnExpress Kinh doanh",
       "category": "Kinh tế",
       "published": "19/12 10:23",
       "timestamp": 1797650612,
-      "tags": []
-    },
-    {
-      "title": "Triển khai cải cách tiền lương, tiền thưởng; đa dạng chính sách đãi ngộ cán bộ, công chức, viên chức",
-      "link": "https://cafef.vn/trien-khai-cai-cach-tien-luong-tien-thuong-da-dang-chinh-sach-dai-ngo-can-bo-cong-chuc-vien-chuc-18826121909402156.chn",
-      "source": "CafeF Kinh tế vĩ mô",
-      "category": "Kinh tế",
-      "published": "19/12 10:19",
-      "timestamp": 1797650340,
       "tags": []
     },
     {
@@ -646,30 +703,12 @@
       ]
     },
     {
-      "title": "Điện gió tại Việt Nam hút dòng vốn tỷ USD",
-      "link": "https://vnexpress.net/dien-gio-tai-viet-nam-hut-dong-von-ty-usd-5156260.html",
-      "source": "VnExpress Kinh doanh",
-      "category": "Kinh tế",
-      "published": "19/12 10:00",
-      "timestamp": 1797649200,
-      "tags": []
-    },
-    {
       "title": "Hãng hàng không của bầu Hiển muốn tăng lên 30 tàu bay năm sau",
       "link": "https://vnexpress.net/hang-hang-khong-cua-bau-hien-muon-tang-len-30-tau-bay-nam-sau-5157844.html",
       "source": "VnExpress Kinh doanh",
       "category": "Kinh tế",
       "published": "19/12 09:52",
       "timestamp": 1797648772,
-      "tags": []
-    },
-    {
-      "title": "Một tỉnh miền núi thu hút loạt 'ông lớn' T&T, Viettel Post, Trung Nam… đến nghiên cứu, đầu tư: Riêng dự án của T&T có quy mô 42.500 tỷ đồng",
-      "link": "https://cafef.vn/mot-tinh-mien-nui-thu-hut-loat-ong-lon-tt-viettel-post-trung-nam-den-nghien-cuu-dau-tu-rieng-du-an-cua-tt-co-quy-mo-42500-ty-dong-188261219083624868.chn",
-      "source": "CafeF Kinh tế vĩ mô",
-      "category": "Kinh tế",
-      "published": "19/12 09:37",
-      "timestamp": 1797647820,
       "tags": []
     },
     {
@@ -709,15 +748,6 @@
       "tags": []
     },
     {
-      "title": "Nợ xấu của các công ty tài chính tăng 14,9% trong nửa đầu năm 2026",
-      "link": "https://cafef.vn/no-xau-cua-cac-cong-ty-tai-chinh-tang-149-trong-nua-dau-nam-2026-188261218224845775.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "19/12 05:04",
-      "timestamp": 1797631440,
-      "tags": []
-    },
-    {
       "title": "Á hậu Dương Trương Thiên Lý nắm bao nhiêu cổ phần tại Nam A Bank?",
       "link": "https://vnexpress.net/a-hau-duong-truong-thien-ly-nam-bao-nhieu-co-phan-tai-nam-a-bank-5157783.html",
       "source": "VnExpress Kinh doanh",
@@ -727,41 +757,12 @@
       "tags": []
     },
     {
-      "title": "Chủ tịch VSDC đề xuất \"chứng khoán hóa các khoản vay bất động sản\"",
-      "link": "https://cafef.vn/chu-tich-vsdc-de-xuat-chung-khoan-hoa-cac-khoan-vay-bat-dong-san-188261218222824416.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "19/12 00:06",
-      "timestamp": 1797613560,
-      "tags": [
-        "bất động sản"
-      ]
-    },
-    {
-      "title": "Cổ phiếu một tập đoàn công nghệ \"tăng bốc\" 50% sau 3 tuần, chuyên gia chỉ ra câu chuyện lớn phía sau",
-      "link": "https://cafef.vn/co-phieu-mot-tap-doan-cong-nghe-tang-boc-50-sau-3-tuan-chuyen-gia-chi-ra-cau-chuyen-lon-phia-sau-188261218224352468.chn",
-      "source": "CafeF Thị trường CK",
-      "category": "Chứng khoán",
-      "published": "19/12 00:05",
-      "timestamp": 1797613500,
-      "tags": []
-    },
-    {
       "title": "Sếp OpenAI: Doanh nghiệp Việt loay hoay khai thác AI",
       "link": "https://vnexpress.net/sep-openai-doanh-nghiep-viet-loay-hoay-khai-thac-ai-5157540.html",
       "source": "VnExpress Kinh doanh",
       "category": "Kinh tế",
       "published": "19/12 00:03",
       "timestamp": 1797613380,
-      "tags": []
-    },
-    {
-      "title": "Chủ nhà máy lọc hóa dầu Dung Quất muốn giữ lại lợi nhuận để tái đầu tư",
-      "link": "https://vnexpress.net/chu-nha-may-loc-hoa-dau-dung-quat-muon-giu-lai-loi-nhuan-de-tai-dau-tu-5157716.html",
-      "source": "VnExpress Kinh doanh",
-      "category": "Kinh tế",
-      "published": "18/12 18:47",
-      "timestamp": 1797594423,
       "tags": []
     }
   ]
