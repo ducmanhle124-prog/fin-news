@@ -1,5 +1,5 @@
 {
-  "updated_at": "16:55:28 20/12/2026",
+  "updated_at": "22:34:05 20/12/2026",
   "stocks": [
     {
       "symbol": "CTD",
@@ -328,6 +328,137 @@
   ],
   "news": [
     {
+      "title": "Hà Nội và những bước phát triển đột phá",
+      "link": "https://cafef.vn/ha-noi-va-nhung-buoc-phat-trien-dot-pha-188261220204410491.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "20/12 21:43",
+      "timestamp": 1797777780,
+      "tags": []
+    },
+    {
+      "title": "Việt Nam muốn phát triển thêm sàn thương mại điện tử nội địa",
+      "link": "https://vnexpress.net/viet-nam-muon-phat-trien-them-san-thuong-mai-dien-tu-noi-dia-5158202.html",
+      "source": "VnExpress Kinh doanh",
+      "category": "Kinh tế",
+      "published": "20/12 21:31",
+      "timestamp": 1797777105,
+      "tags": []
+    },
+    {
+      "title": "Hà Nội định hướng quy hoạch 18 tuyến đường sắt định hướng đi ngầm",
+      "link": "https://cafef.vn/ha-noi-dinh-huong-quy-hoach-18-tuyen-duong-sat-dinh-huong-di-ngam-188261220161140949.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "20/12 20:43",
+      "timestamp": 1797774180,
+      "tags": []
+    },
+    {
+      "title": "Bảo tồn phố cổ Hà Nội: Gìn giữ cả không gian và nếp sống",
+      "link": "https://cafef.vn/bao-ton-pho-co-ha-noi-gin-giu-ca-khong-gian-va-nep-song-188261220182608058.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "20/12 20:25",
+      "timestamp": 1797773100,
+      "tags": []
+    },
+    {
+      "title": "Giá vàng dự kiến khó tăng trước kỳ nghỉ lễ cuối năm",
+      "link": "https://vnexpress.net/gia-vang-du-kien-kho-tang-truoc-ky-nghi-le-cuoi-nam-5158193.html",
+      "source": "VnExpress Kinh doanh",
+      "category": "Kinh tế",
+      "published": "20/12 19:38",
+      "timestamp": 1797770314,
+      "tags": []
+    },
+    {
+      "title": "Hôm nay (20/12), tuyến cao tốc 29.300 tỷ đồng, dài hơn 82km nối Thái Nguyên - Cao Bằng chính thức khởi công",
+      "link": "https://cafef.vn/hom-nay-20-12-tuyen-cao-toc-29300-ty-dong-dai-hon-82km-noi-thai-nguyen-cao-bang-chinh-thuc-khoi-cong-188261220181920196.chn",
+      "source": "CafeF Kinh tế vĩ mô",
+      "category": "Kinh tế",
+      "published": "20/12 19:25",
+      "timestamp": 1797769500,
+      "tags": []
+    },
+    {
+      "title": "Việt Nam huy động hơn 520 người và hàng trăm máy móc đào hầm xuyên núi dài 500m đã đạt cột mốc quan trọng, quyết hoàn thành ngay đầu năm sau",
+      "link": "https://cafef.vn/viet-nam-huy-dong-hon-520-nguoi-va-hang-tram-may-moc-dao-ham-xuyen-nui-dai-500m-da-dat-cot-moc-quan-trong-quyet-hoan-thanh-ngay-dau-nam-sau-188261220182443976.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "20/12 19:24",
+      "timestamp": 1797769440,
+      "tags": []
+    },
+    {
+      "title": "“Nghịch lý” thị trường địa ốc cuối năm 2026: Còn nhiều thách thức nhưng dòng tiền thực vẫn chảy mạnh",
+      "link": "https://cafef.vn/nghich-ly-thi-truong-dia-oc-cuoi-nam-2026-con-nhieu-thach-thuc-nhung-dong-tien-thuc-van-chay-manh-188261220154647874.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "20/12 19:06",
+      "timestamp": 1797768360,
+      "tags": []
+    },
+    {
+      "title": "Lần đầu tiên, kinh tế Việt Nam lập kỷ lục hơn 1.200 tỷ USD trong một lĩnh vực",
+      "link": "https://cafef.vn/lan-dau-tien-kinh-te-viet-nam-lap-ky-luc-hon-1200-ty-usd-trong-mot-linh-vuc-188261220184722992.chn",
+      "source": "CafeF Kinh tế vĩ mô",
+      "category": "Kinh tế",
+      "published": "20/12 18:47",
+      "timestamp": 1797767220,
+      "tags": []
+    },
+    {
+      "title": "Hà Nội định hướng phát triển mạng lưới đi bộ ngầm quanh hồ Hoàn Kiếm",
+      "link": "https://cafef.vn/ha-noi-dinh-huong-phat-trien-mang-luoi-di-bo-ngam-quanh-ho-hoan-kiem-188261220154557502.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "20/12 17:45",
+      "timestamp": 1797763500,
+      "tags": []
+    },
+    {
+      "title": "Bất động sản 2027: Lãi suất cao tiếp tục thử thách sức mua",
+      "link": "https://cafef.vn/bat-dong-san-2027-lai-suat-cao-tiep-tuc-thu-thach-suc-mua-188261220154512981.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "20/12 17:44",
+      "timestamp": 1797763440,
+      "tags": [
+        "lãi suất",
+        "bất động sản"
+      ]
+    },
+    {
+      "title": "Gỡ điểm nghẽn thực thi, tạo động lực mới cho thị trường bất động sản",
+      "link": "https://cafef.vn/go-diem-nghen-thuc-thi-tao-dong-luc-moi-cho-thi-truong-bat-dong-san-188261220154348846.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "20/12 17:43",
+      "timestamp": 1797763380,
+      "tags": [
+        "bất động sản"
+      ]
+    },
+    {
+      "title": "Công khai báo cáo ngân sách dành cho công dân về dự toán NSNN năm 2027",
+      "link": "https://cafef.vn/cong-khai-bao-cao-ngan-sach-danh-cho-cong-dan-ve-du-toan-nsnn-nam-2027-188261220170454587.chn",
+      "source": "CafeF Kinh tế vĩ mô",
+      "category": "Kinh tế",
+      "published": "20/12 17:30",
+      "timestamp": 1797762600,
+      "tags": []
+    },
+    {
+      "title": "Cảnh khoan hầm, thảm móng đoạn có địa hình phức tạp nhất cao tốc 43.734 tỷ đồng",
+      "link": "https://cafef.vn/canh-khoan-ham-tham-mong-doan-co-dia-hinh-phuc-tap-nhat-cao-toc-43734-ty-dong-188261220153859127.chn",
+      "source": "CafeF BĐS",
+      "category": "Xây dựng - BĐS",
+      "published": "20/12 16:55",
+      "timestamp": 1797760500,
+      "tags": []
+    },
+    {
       "title": "Lộ diện tuyến đường 1.820 tỷ đồng nối vào ‘trái tim APEC'",
       "link": "https://cafef.vn/lo-dien-tuyen-duong-1820-ty-dong-noi-vao-trai-tim-apec-188261220155809545.chn",
       "source": "CafeF BĐS",
@@ -370,24 +501,6 @@
       "category": "Kinh tế",
       "published": "20/12 15:57",
       "timestamp": 1797757020,
-      "tags": []
-    },
-    {
-      "title": "Cận cảnh nút giao gần 2.000 tỷ đồng trên Vành đai 3 TP.HCM sắp về đích",
-      "link": "https://cafef.vn/can-canh-nut-giao-gan-2000-ty-dong-tren-vanh-dai-3-tphcm-sap-ve-dich-188261220125112487.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "20/12 15:56",
-      "timestamp": 1797756960,
-      "tags": []
-    },
-    {
-      "title": "Mẫu Sơn chạm 0 độ C: Chân núi có nắng, đỉnh núi xuất hiện băng giá",
-      "link": "https://cafef.vn/mau-son-cham-0-do-c-chan-nui-co-nang-dinh-nui-xuat-hien-bang-gia-188261220154035429.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "20/12 15:40",
-      "timestamp": 1797756000,
       "tags": []
     },
     {
@@ -508,17 +621,6 @@
       "tags": []
     },
     {
-      "title": "Masterise Group kiến tạo hệ sinh thái bất động sản tại Global Gate Hà Nội",
-      "link": "https://cafef.vn/masterise-group-kien-tao-he-sinh-thai-bat-dong-san-tai-global-gate-ha-noi-188261220125819637.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "20/12 13:30",
-      "timestamp": 1797748200,
-      "tags": [
-        "bất động sản"
-      ]
-    },
-    {
       "title": "Vài trăm nghìn đồng một kg bột bánh canh dừa sáp",
       "link": "https://vnexpress.net/vai-tram-nghin-dong-mot-kg-bot-banh-canh-dua-sap-5158113.html",
       "source": "VnExpress Kinh doanh",
@@ -528,75 +630,12 @@
       "tags": []
     },
     {
-      "title": "Khởi công tuyến đường bộ cao tốc gần 30.000 tỷ đồng Bắc Kạn - Cao Bằng",
-      "link": "https://cafef.vn/khoi-cong-tuyen-duong-bo-cao-toc-gan-30000-ty-dong-bac-kan-cao-bang-188261220115404216.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "20/12 12:53",
-      "timestamp": 1797745980,
-      "tags": []
-    },
-    {
-      "title": "Cháy tầng hầm chung cư ở TPHCM, hàng trăm cư dân phải sơ tán",
-      "link": "https://cafef.vn/chay-tang-ham-chung-cu-o-tphcm-hang-tram-cu-dan-phai-so-tan-18826122011425856.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "20/12 12:32",
-      "timestamp": 1797744720,
-      "tags": []
-    },
-    {
-      "title": "Hà Nội: Lửa cháy đỏ rực tại nhà xưởng trong Khu công nghiệp Bình Phú",
-      "link": "https://cafef.vn/ha-noi-lua-chay-do-ruc-tai-nha-xuong-trong-khu-cong-nghiep-binh-phu-18826122012012854.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "20/12 12:01",
-      "timestamp": 1797742860,
-      "tags": []
-    },
-    {
-      "title": "Sau vụ cháy 7 căn nhà ở Cần Thơ, người dân được hỗ trợ ra sao?",
-      "link": "https://cafef.vn/sau-vu-chay-7-can-nha-o-can-tho-nguoi-dan-duoc-ho-tro-ra-sao-188261220115148258.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "20/12 12:01",
-      "timestamp": 1797742860,
-      "tags": []
-    },
-    {
-      "title": "Khách sạn độc lạ giữa băng tuyết, khách ngủ trong phòng âm 5 độ C",
-      "link": "https://cafef.vn/khach-san-doc-la-giua-bang-tuyet-khach-ngu-trong-phong-am-5-do-c-188261220120022726.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "20/12 12:00",
-      "timestamp": 1797742800,
-      "tags": []
-    },
-    {
       "title": "Tất cả chủ phương tiện vi phạm trong danh sách sau phải nộp phạt nguội theo Nghị định 168",
       "link": "https://cafef.vn/tat-ca-chu-phuong-tien-vi-pham-trong-danh-sach-sau-phai-nop-phat-nguoi-theo-nghi-dinh-168-188261220101234237.chn",
       "source": "CafeF Kinh tế vĩ mô",
       "category": "Kinh tế",
       "published": "20/12 11:35",
       "timestamp": 1797741300,
-      "tags": []
-    },
-    {
-      "title": "Thái Nguyên nghiên cứu đầu tư tuyến cao tốc quy mô 4 làn xe",
-      "link": "https://cafef.vn/thai-nguyen-nghien-cuu-dau-tu-tuyen-cao-toc-quy-mo-4-lan-xe-188261220103130231.chn",
-      "source": "CafeF BĐS",
-      "category": "Xây dựng - BĐS",
-      "published": "20/12 11:16",
-      "timestamp": 1797740160,
-      "tags": []
-    },
-    {
-      "title": "Sau hơn 7 tháng khởi công, Việt Nam đạt bước tiến quan trọng tại công trình hầm xuyên núi dài gần 500m, thuộc dự án 24.000 tỷ đồng",
-      "link": "https://cafef.vn/sau-hon-7-thang-khoi-cong-viet-nam-dat-buoc-tien-quan-trong-tai-cong-trinh-ham-xuyen-nui-dai-gan-500m-thuoc-du-an-24000-ty-dong-188261220100954645.chn",
-      "source": "CafeF Kinh tế vĩ mô",
-      "category": "Kinh tế",
-      "published": "20/12 11:00",
-      "timestamp": 1797739200,
       "tags": []
     },
     {
@@ -615,24 +654,6 @@
       "category": "Kinh tế",
       "published": "20/12 10:30",
       "timestamp": 1797737400,
-      "tags": []
-    },
-    {
-      "title": "Chính thức khởi công nhà máy điện gió hơn 1.300 tỷ đồng, công suất 26 MW, dự kiến vận hành thương mại vào tháng 8/2027",
-      "link": "https://cafef.vn/chinh-thuc-khoi-cong-nha-may-dien-gio-hon-1300-ty-dong-cong-suat-26-mw-du-kien-van-hanh-thuong-mai-vao-thang-8-2027-188261220095714664.chn",
-      "source": "CafeF Kinh tế vĩ mô",
-      "category": "Kinh tế",
-      "published": "20/12 10:30",
-      "timestamp": 1797737400,
-      "tags": []
-    },
-    {
-      "title": "Cận cảnh nút giao gần 2.000 tỷ đồng trên Vành đai 3 TP.HCM trước ngày thông xe",
-      "link": "https://cafef.vn/can-canh-nut-giao-gan-2000-ty-dong-tren-vanh-dai-3-tphcm-truoc-ngay-thong-xe-188261220082537331.chn",
-      "source": "CafeF Kinh tế vĩ mô",
-      "category": "Kinh tế",
-      "published": "20/12 10:00",
-      "timestamp": 1797735600,
       "tags": []
     },
     {
@@ -741,24 +762,6 @@
       "category": "Kinh tế",
       "published": "19/12 13:29",
       "timestamp": 1797661790,
-      "tags": []
-    },
-    {
-      "title": "Vốn hóa Anthropic lần đầu vượt 2.000 tỷ USD",
-      "link": "https://vnexpress.net/von-hoa-anthropic-lan-dau-vuot-2-000-ty-usd-5157855.html",
-      "source": "VnExpress Kinh doanh",
-      "category": "Kinh tế",
-      "published": "19/12 10:23",
-      "timestamp": 1797650612,
-      "tags": []
-    },
-    {
-      "title": "Hãng hàng không của bầu Hiển muốn tăng lên 30 tàu bay năm sau",
-      "link": "https://vnexpress.net/hang-hang-khong-cua-bau-hien-muon-tang-len-30-tau-bay-nam-sau-5157844.html",
-      "source": "VnExpress Kinh doanh",
-      "category": "Kinh tế",
-      "published": "19/12 09:52",
-      "timestamp": 1797648772,
       "tags": []
     }
   ]
