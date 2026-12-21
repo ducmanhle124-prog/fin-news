@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Phòng Giao Dịch Ảo & Phân Tích Biểu Đồ</title>
+  <meta name="theme-color" content="#0b1120" />
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120; --card: #131c31; --card2: #0f172a; --border: #23304c;
+      --text: #f1f5f9; --muted: #94a3b8;
+      --green: #22c55e; --red: #ef4444; --yellow: #eab308;
+      --ceil: #c084fc; --floor: #38bdf8; --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 74px; }
+    header { position: sticky; top: 0; z-index: 30; background: rgba(11, 17, 32, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 10px 14px; }
+    .h-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .back-link { color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .market-badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+    .badge-open { background: rgba(34,197,94,0.18); color: var(--green); }
+    .badge-closed { background: rgba(148,163,184,0.16); color: var(--muted); }
+    .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .nav-strip { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(35,48,76,0.7); font-size: 12px; }
+    .nav-strip strong { font-size: 14px; }
+    .container { max-width: 760px; margin: 0 auto; padding: 12px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .card-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    select, input[type="number"], input[type="text"] {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--text); font-size: 14px; outline: none;
+    }
+    select:focus, input:focus { border-color: var(--accent); }
+    .up { color: var(--green); } .down { color: var(--red); } .flat { color: var(--yellow); }
+    .ceil { color: var(--ceil); } .floor { color: var(--floor); }
+    .muted { color: var(--muted); font-size: 12px; }
+    .stat-box { background: var(--card2); border-radius: 10px; padding: 9px 10px; }
+    .stat-box .lbl { font-size: 11px; color: var(--muted); }
+    .stat-box .val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+    .band-bar { display: flex; gap: 6px; margin-top: 8px; font-size: 11px; flex-wrap: wrap; }
+    .pill { background: var(--card2); border: 1px solid var(--border); padding: 4px 8px; border-radius: 8px; }
+    #chartWrap { width: 100%; height: 300px; margin-top: 10px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--card2); position: relative; }
+    .chart-loading { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(15,23,42,0.75); font-size: 13px; color: var(--accent); z-index: 5; }
+    .toggle-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .chip { padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--card2); color: var(--muted); border: 1px solid var(--border); cursor: pointer; }
+    .chip.on { background: rgba(56,189,248,0.18); color: var(--accent); border-color: var(--accent); }
+    .sig-badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+    .sig-buy { background: rgba(34,197,94,0.2); color: var(--green); }
+    .sig-sell { background: rgba(239,68,68,0.2); color: var(--red); }
+    .sig-hold { background: rgba(234,179,8,0.18); color: var(--yellow); }
+    .btn { width: 100%; padding: 11px; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-buy { background: var(--green); color: #052e16; }
+    .btn-sell { background: var(--red); color: #fff; }
+    .btn-accent { background: var(--accent); color: #0b1120; }
+    .btn-ghost { background: var(--card2); border: 1px solid var(--border); color: var(--text); font-size: 12px; padding: 8px 10px; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; width: auto; border-radius: 8px; }
+    .item-row { padding: 10px 0; border-bottom: 1px solid rgba(35,48,76,0.7); }
+    .item-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: rgba(11, 17, 32, 0.98); border-top: 1px solid var(--border); display: flex; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+    .bnav-btn { flex: 1; background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 4px 0; }
+    .bnav-btn span.ico { font-size: 18px; line-height: 1; }
+    .bnav-btn.active { color: var(--accent); }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 60; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-bg.open { display: flex; }
+    .modal { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; max-height: 90vh; overflow-y: auto; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 13px; gap: 10px; }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+    .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #0b1120; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 13px; display: none; z-index: 90; max-width: 92vw; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="h-top">
+      <a class="back-link" href="./index.html">← Tin & Bảng giá</a>
+      <span id="marketBadge" class="market-badge badge-closed">Đang kiểm tra phiên...</span>
+      <button class="icon-btn" onclick="openSetupModal()">⚙️ Setup vốn</button>
+    </div>
+    <div class="nav-strip">
+      <div>NAV: <strong id="hdrNav">0 đ</strong></div>
+      <div>Tiền mặt: <strong id="hdrCash">0 đ</strong></div>
+      <div id="hdrPnl">0%</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="view-chart" class="view active">
+      <div class="card">
+        <div class="row">
+          <select id="symSelect" onchange="selectSymbol(this.value)" style="flex:1"></select>
+          <div style="text-align:right;min-width:115px">
+            <div id="cPrice" style="font-size:19px;font-weight:800">-</div>
+            <div id="cChg" style="font-size:12px;font-weight:600">-</div>
+          </div>
+        </div>
+        <div class="band-bar" id="bandBar"></div>
+        <div id="chartWrap"><div id="chartLoading" class="chart-loading">Đang tải dữ liệu nến...</div></div>
+        <div class="toggle-row">
+          <button id="tgMA20" class="chip on" onclick="toggleInd('ma20')">MA20 (Xanh)</button>
+          <button id="tgMA50" class="chip on" onclick="toggleInd('ma50')">MA50 (Vàng)</button>
+          <button id="tgVol" class="chip on" onclick="toggleInd('vol')">Khối lượng</button>
+          <button class="chip" onclick="switchView('order')">🛒 Đặt lệnh mã này</button>
+        </div>
+        <div id="techSummary" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📡 Radar Cơ Hội Hôm Nay (Top điểm kỹ thuật)</span>
+          <span class="muted" id="dataSrcLbl"></span>
+        </div>
+        <div id="radarList"></div>
+      </div>
+    </section>
+
+    <section id="view-order" class="view">
+      <div class="card">
+        <div class="card-title">
+          <span>🛒 Đặt lệnh chuẩn sàn <span id="ordEx">HOSE</span>: <strong id="ordSym" style="color:var(--accent)">HPG</strong></span>
+          <span class="muted" id="ordTickHint">Bước giá: 50đ</span>
+        </div>
+        <div class="grid3" style="margin-bottom:10px">
+          <div class="stat-box"><div class="lbl">Sàn (Min)</div><div class="val floor" id="ordFloor">-</div></div>
+          <div class="stat-box"><div class="lbl">Khớp hiện tại</div><div class="val" id="ordCur">-</div></div>
+          <div class="stat-box"><div class="lbl">Trần (Max)</div><div class="val ceil" id="ordCeil">-</div></div>
+        </div>
+        <div class="grid2" style="margin-bottom:10px">
+          <div class="field" style="margin:0">
+            <label>Loại lệnh</label>
+            <select id="ordType" onchange="onOrderTypeChange()">
+              <option value="MP">Khớp ngay (Giá thị trường)</option>
+              <option value="LO">Lệnh LO (Chờ chạm giá)</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0">
+            <label>Giá đặt (VNĐ)</label>
+            <input type="number" id="ordPrice" oninput="updateOrderPreview()" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Khối lượng (Bội số lô chẵn 100 CP)</label>
+          <div class="row">
+            <input type="number" id="ordQty" value="100" step="100" min="100" oninput="updateOrderPreview()" />
+            <button class="btn btn-ghost btn-sm" onclick="setQuickQty(0.25)">25%</button>
+            <button class="btn btn-ghost btn-sm" onclick="setQuickQty(1)">Max</button>
+          </div>
+        </div>
+        <div class="grid2" style="margin-bottom:10px">
+          <div class="field" style="margin:0">
+            <label>Tự Cắt lỗ -SL (%) khi mua</label>
+            <input type="number" id="ordSL" value="7" min="1" max="50" />
+          </div>
+          <div class="field" style="margin:0">
+            <label>Tự Chốt lời +TP (%) khi mua</label>
+            <input type="number" id="ordTP" value="15" min="1" max="200" />
+          </div>
+        </div>
+        <div id="ordPreview" class="stat-box muted" style="margin-bottom:10px;line-height:1.5"></div>
+        <div class="grid2">
+          <button class="btn btn-buy" onclick="submitOrder('BUY')">ĐẶT MUA</button>
+          <button class="btn btn-sell" onclick="submitOrder('SELL')">ĐẶT BÁN</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>⏳ Lệnh LO đang chờ khớp</span>
+          <span class="muted" id="pendingCount">0 lệnh</span>
+        </div>
+        <div id="pendingList"></div>
+      </div>
+    </section>
+
+    <section id="view-bot" class="view">
+      <div class="card">
+        <div class="card-title">
+          <span>🤖 Chiến lược Xác suất & Auto-Bot</span>
+          <span id="botStatusBadge" class="sig-badge sig-hold">Chỉ nhắc lệnh</span>
+        </div>
+        <div class="field">
+          <label>Chọn công thức vào lệnh</label>
+          <select id="botStrategy" onchange="saveBotConfig()">
+            <option value="trend_rsi">1. Xu hướng MA20/50 + RSI hồi phục (Cân bằng)</option>
+            <option value="breakout_vol">2. Bứt phá đỉnh 20P + Nổ Vol ≥1.4x (Đánh sóng)</option>
+            <option value="rsi_rebound">3. Quá bán RSI &lt; 32 + Nến xanh đảo chiều (Bắt nhịp)</option>
+          </select>
+        </div>
+        <div class="grid3" style="margin-bottom:10px">
+          <div class="field" style="margin:0">
+            <label>Tối đa %/mã</label>
+            <input type="number" id="botMaxAlloc" value="25" min="5" max="100" onchange="saveBotConfig()" />
+          </div>
+          <div class="field" style="margin:0">
+            <label>Cắt lỗ (-%)</label>
+            <input type="number" id="botSL" value="7" min="2" max="30" onchange="saveBotConfig()" />
+          </div>
+          <div class="field" style="margin:0">
+            <label>Chốt lời (+%)</label>
+            <input type="number" id="botTP" value="15" min="3" max="100" onchange="saveBotConfig()" />
+          </div>
+        </div>
+        <div class="switch-row">
+          <div>
+            <strong>Tự động khớp lệnh giả lập khi có đợt giá mới</strong>
+            <div class="muted">Bot tự quét tín hiệu & cắt lỗ/chốt lời theo chuẩn T+2.5</div>
+          </div>
+          <input type="checkbox" id="botAutoExec" onchange="saveBotConfig()" />
+        </div>
+        <div class="grid2" style="margin-top:8px">
+          <button class="btn btn-accent" onclick="runBacktestCurrent()">🧪 Backtest 6T mã <span id="btSymLbl">HPG</span></button>
+          <button class="btn btn-ghost" onclick="runBotScan(true)">⚡ Quét & Chạy Bot ngay</button>
+        </div>
+        <div id="btResult" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🔔 Đề xuất vào/ra lệnh từ chiến lược</span></div>
+        <div id="botSuggestions"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📝 Nhật ký Auto-Bot</span></div>
+        <div id="botLogs"></div>
+      </div>
+    </section>
+
+    <section id="view-port" class="view">
+      <div class="card">
+        <div class="card-title">
+          <span>💼 Tổng quan tài khoản chơi thử</span>
+          <span class="muted" id="portRuleLbl">T+2.5: Bật</span>
+        </div>
+        <div class="grid2">
+          <div class="stat-box"><div class="lbl">Tổng tài sản (NAV)</div><div class="val" id="pNav">-</div></div>
+          <div class="stat-box"><div class="lbl">Lãi/Lỗ tổng so với vốn</div><div class="val" id="pTotalPnl">-</div></div>
+          <div class="stat-box"><div class="lbl">Tiền mặt khả dụng</div><div class="val" id="pCash">-</div></div>
+          <div class="stat-box"><div class="lbl">Tiền phong tỏa LO</div><div class="val flat" id="pReserved">-</div></div>
+          <div class="stat-box"><div class="lbl">Giá trị cổ phiếu</div><div class="val" id="pStockVal">-</div></div>
+          <div class="stat-box"><div class="lbl">Lãi/Lỗ đã chốt</div><div class="val" id="pRealized">-</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📦 Cổ phiếu đang nắm giữ (Theo dõi T+2.5)</span></div>
+        <div id="holdingsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📜 Lịch sử khớp lệnh gần nhất</span></div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button id="bn-chart" class="bnav-btn active" onclick="switchView('chart')"><span class="ico">📊</span>Biểu đồ</button>
+    <button id="bn-order" class="bnav-btn" onclick="switchView('order')"><span class="ico">🛒</span>Đặt lệnh</button>
+    <button id="bn-bot" class="bnav-btn" onclick="switchView('bot')"><span class="ico">🤖</span>Bot & Test</button>
+    <button id="bn-port" class="bnav-btn" onclick="switchView('port')"><span class="ico">💼</span>Danh mục</button>
+  </nav>
+
+  <div id="setupModal" class="modal-bg" onclick="if(event.target===this) closeSetupModal()">
+    <div class="modal">
+      <div class="card-title">
+        <span>⚙️ Setup Vốn & Luật Thị Trường</span>
+        <button class="icon-btn" onclick="closeSetupModal()">Đóng</button>
+      </div>
+      <div class="field">
+        <label>Số vốn khởi tạo mới (VNĐ)</label>
+        <input type="number" id="setInitCash" value="100000000" step="1000000" />
+        <div class="toggle-row" style="margin-top:6px">
+          <button class="chip" onclick="setPresetCash(20000000)">20tr</button>
+          <button class="chip" onclick="setPresetCash(50000000)">50tr</button>
+          <button class="chip" onclick="setPresetCash(100000000)">100tr</button>
+          <button class="chip" onclick="setPresetCash(500000000)">500tr</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>Phí môi giới (%)</label>
+          <input type="number" id="setFee" value="0.15" step="0.01" min="0" max="1" />
+        </div>
+        <div class="field">
+          <label>Thuế TNCN khi bán (%)</label>
+          <input type="number" id="setTax" value="0.10" step="0.01" min="0" max="1" />
+        </div>
+      </div>
+      <div class="switch-row">
+        <div>
+          <strong>Tuân thủ chu kỳ T+2.5 chuẩn sàn</strong>
+          <div class="muted">Cổ phiếu về lúc 13:00 ngày làm việc T+2</div>
+        </div>
+        <input type="checkbox" id="setStrictT25" checked />
+      </div>
+      <div class="switch-row">
+        <div>
+          <strong>Khóa đặt lệnh ngoài giờ giao dịch</strong>
+          <div class="muted">Chỉ khớp giờ HOSE (09:00–11:30, 13:00–14:45 T2–T6)</div>
+        </div>
+        <input type="checkbox" id="setStrictHours" />
+      </div>
+      <div class="field" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+        <label>Nạp thêm tiền ảo (giữ nguyên danh mục)</label>
+        <div class="row">
+          <input type="number" id="topupCash" placeholder="VD: 50000000" step="1000000" />
+          <button class="btn btn-ghost btn-sm" onclick="topupMoney()">+ Nạp</button>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <button class="btn btn-accent" onclick="saveSettingsOnly()">Lưu phí & luật</button>
+        <button class="btn btn-sell" onclick="resetWithNewCapital()">Tạo mới theo vốn</button>
+      </div>
+      <div class="field" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+        <label>Sao lưu / Khôi phục tài khoản chơi thử</label>
+        <div class="grid2">
+          <button class="btn btn-ghost" onclick="copyBackup()">📋 Sao chép mã lưu</button>
+          <button class="btn btn-ghost" onclick="restoreBackup()">📥 Khôi phục</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORE_KEY = "finnews_sim_pro_v3";
+    const MAX_HIST = 200;
+    const MAX_LOGS = 80;
+
+    let appData = { stocks: [], updated_at: "" };
+    let stockMap = {};
+    let candleCache = {};
+    let currentSym = "HPG";
+    let chart, candleSeries, volSeries, ma20Series, ma50Series;
+    let activePriceLines = [];
+    let indState = { ma20: true, ma50: true, vol: true };
+
+    function defaultState(capital = 100000000) {
+      return {
+        config: { initialCapital: capital, feePct: 0.15, taxPct: 0.10, strictT25: true, strictHours: false },
+        bot: { strategy: "trend_rsi", maxAllocPct: 25, slPct: 7, tpPct: 15, autoExec: false, lastRunAt: "" },
+        cash: capital,
+        realizedPnl: 0,
+        holdings: {},
+        pendingOrders: [],
+        history: [],
+        botLogs: []
+      };
+    }
+
+    let state = (() => {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORE_KEY) || localStorage.getItem("finnews_sim_pro_v2") || "null");
+        if (raw && raw.config && raw.holdings) {
+          if (raw.config.strictHours === undefined) raw.config.strictHours = false;
+          return raw;
+        }
+      } catch (e) {}
+      return defaultState(100000000);
+    })();
+
+    function saveState() {
+      state.history = state.history.slice(0, MAX_HIST);
+      state.botLogs = state.botLogs.slice(0, MAX_LOGS);
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+
+    const fmt = n => Math.round(Number(n || 0)).toLocaleString("vi-VN");
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.display = "block";
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.style.display = "none", 2600);
+    }
+
+    function hoseTick(price) {
+      if (price < 10000) return 10;
+      if (price < 50000) return 50;
+      return 100;
+    }
+
+    function isMarketOpenNow() {
+      const vnOffset = 7 * 3600 * 1000;
+      const nowVN = new Date(Date.now() + vnOffset);
+      const day = nowVN.getUTCDay();
+      const mins = nowVN.getUTCHours() * 60 + nowVN.getUTCMinutes();
+      return (day >= 1 && day <= 5) && ((mins >= 540 && mins <= 690) || (mins >= 780 && mins <= 885));
+    }
+
+    function calcAvailableT25(buyTs) {
+      const vnOffset = 7 * 3600 * 1000;
+      const d = new Date(buyTs + vnOffset);
+      let added = 0;
+      while (added < 2) {
+        d.setUTCDate(d.getUTCDate() + 1);
+        const day = d.getUTCDay();
+        if (day !== 0 && day !== 6) added++;
+      }
+      d.setUTCHours(13, 0, 0, 0);
+      return d.getTime() - vnOffset;
+    }
+
+    function getAvailableQty(sym, ignorePendingId = null) {
+      const h = state.holdings[sym];
+      if (!h) return 0;
+      const now = Date.now();
+      const unlocked = state.config.strictT25
+        ? (h.lots || []).reduce((sum, lot) => sum + (now >= lot.availTs ? lot.qty : 0), 0)
+        : h.qty;
+      const lockedByPending = state.pendingOrders
+        .filter(o => o.side === "SELL" && o.sym === sym && o.id !== ignorePendingId)
+        .reduce((sum, o) => sum + o.qty, 0);
+      return Math.max(0, unlocked - lockedByPending);
+    }
+
+    function updateMarketStatusBadge() {
+      const el = document.getElementById("marketBadge");
+      if (isMarketOpenNow()) {
+        el.className = "market-badge badge-open";
+        el.textContent = "🟢 TRONG PHIÊN HOSE";
+      } else {
+        el.className = "market-badge badge-closed";
+        el.textContent = state.config.strictHours ? "🔒 NGOÀI GIỜ (Đang khóa)" : "🌙 NGOÀI GIỜ (Cho test)";
+      }
+    }
+
+    function initChart() {
+      const wrap = document.getElementById("chartWrap");
+      chart = LightweightCharts.createChart(wrap, {
+        width: wrap.clientWidth, height: 300,
+        layout: { background: { color: "#0f172a" }, textColor: "#94a3b8" },
+        grid: { vertLines: { color: "#1a2540" }, horzLines: { color: "#1a2540" } },
+        timeScale: { borderColor: "#23304c", timeVisible: true },
+        rightPriceScale: { borderColor: "#23304c" }
+      });
+      candleSeries = chart.addCandlestickSeries({
+        upColor: "#22c55e", downColor: "#ef4444",
+        borderUpColor: "#22c55e", borderDownColor: "#ef4444",
+        wickUpColor: "#22c55e", wickDownColor: "#ef4444"
+      });
+      volSeries = chart.addHistogramSeries({
+        priceFormat: { type: "volume" }, priceScaleId: "",
+        scaleMargins: { top: 0.8, bottom: 0 }
+      });
+      ma20Series = chart.addLineSeries({ color: "#38bdf8", lineWidth: 1.5, priceLineVisible: false });
+      ma50Series = chart.addLineSeries({ color: "#eab308", lineWidth: 1.5, priceLineVisible: false });
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => {
+          if (wrap.clientWidth > 0) chart.applyOptions({ width: wrap.clientWidth });
+        }).observe(wrap);
+      }
+    }
+
+    function drawPositionLines(sym) {
+      activePriceLines.forEach(line => { try { candleSeries.removePriceLine(line); } catch (e) {} });
+      activePriceLines = [];
+      const h = state.holdings[sym];
+      if (!h || h.qty <= 0) return;
+
+      const avgLine = candleSeries.createPriceLine({
+        price: h.avgPrice, color: "#38bdf8", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "Giá vốn"
+      });
+      const slPrice = Math.round(h.avgPrice * (1 - (h.slPct || state.bot.slPct) / 100));
+      const slLine = candleSeries.createPriceLine({
+        price: slPrice, color: "#ef4444", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "SL"
+      });
+      const tpPrice = Math.round(h.avgPrice * (1 + (h.tpPct || state.bot.tpPct) / 100));
+      const tpLine = candleSeries.createPriceLine({
+        price: tpPrice, color: "#22c55e", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP"
+      });
+      activePriceLines.push(avgLine, slLine, tpLine);
+    }
+
+    async function loadCandles(sym) {
+      if (candleCache[sym]) return candleCache[sym];
+      const loader = document.getElementById("chartLoading");
+      loader.style.display = "flex";
+      try {
+        const res = await fetch(`./candles/${sym}.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Not found");
+        const raw = await res.json();
+        const parsed = raw.map(d => ({ time: d.t, open: d.o, high: d.h, low: d.l, close: d.c, volume: d.v }));
+        candleCache[sym] = parsed;
+        return parsed;
+      } catch (e) {
+        return [];
+      } finally {
+        loader.style.display = "none";
+      }
+    }
+
+    function calcSMA(candles, period) {
+      const out = [];
+      let sum = 0;
+      for (let i = 0; i < candles.length; i++) {
+        sum += candles[i].close;
+        if (i >= period) sum -= candles[i - period].close;
+        if (i >= period - 1) out.push({ time: candles[i].time, value: Math.round(sum / period) });
+      }
+      return out;
+    }
+
+    function calcRSISeries(candles, period = 14) {
+      const out = new Array(candles.length).fill(null);
+      if (candles.length <= period) return out;
+      let gain = 0, loss = 0;
+      for (let i = 1; i <= period; i++) {
+        const d = candles[i].close - candles[i - 1].close;
+        if (d > 0) gain += d; else loss -= d;
+      }
+      let avgG = gain / period, avgL = loss / period;
+      out[period] = avgL === 0 ? 100 : 100 - 100 / (1 + avgG / avgL);
+      for (let i = period + 1; i < candles.length; i++) {
+        const d = candles[i].close - candles[i - 1].close;
+        avgG = (avgG * (period - 1) + Math.max(d, 0)) / period;
+        avgL = (avgL * (period - 1) + Math.abs(Math.min(d, 0))) / period;
+        out[i] = avgL === 0 ? 100 : 100 - 100 / (1 + avgG / avgL);
+      }
+      return out;
+    }
+
+    function toggleInd(name) {
+      indState[name] = !indState[name];
+      document.getElementById("tg" + (name === "ma20" ? "MA20" : name === "ma50" ? "MA50" : "Vol")).classList.toggle("on", indState[name]);
+      ma20Series.applyOptions({ visible: indState.ma20 });
+      ma50Series.applyOptions({ visible: indState.ma50 });
+      volSeries.applyOptions({ visible: indState.vol });
+    }
+
+    async function selectSymbol(sym, clearMarkers = true) {
+      if (!stockMap[sym]) return;
+      currentSym = sym;
+      document.getElementById("symSelect").value = sym;
+      document.getElementById("ordSym").textContent = sym;
+      document.getElementById("btSymLbl").textContent = sym;
+
+      const s = stockMap[sym];
+      const cls = s.price >= s.ceil ? "ceil" : (s.price <= s.floor ? "floor" : (s.change > 0 ? "up" : (s.change < 0 ? "down" : "flat")));
+      const sign = s.change > 0 ? "+" : "";
+      document.getElementById("cPrice").innerHTML = `<span class="${cls}">${fmt(s.price)} đ</span>`;
+      document.getElementById("cChg").innerHTML = `<span class="${cls}">${sign}${fmt(s.change)} (${sign}${s.change_pct}%)</span>`;
+
+      document.getElementById("bandBar").innerHTML = `
+        <span class="pill">Trần: <strong class="ceil">${fmt(s.ceil)}</strong></span>
+        <span class="pill">TC: <strong class="flat">${fmt(s.ref)}</strong></span>
+        <span class="pill">Sàn: <strong class="floor">${fmt(s.floor)}</strong></span>
+        <span class="pill">KL: <strong>${fmt(s.volume)}</strong></span>
+        <span class="pill">RSI: <strong>${s.rsi ?? "-"}</strong></span>
+      `;
+
+      const sigCls = s.score >= 60 ? "sig-buy" : (s.score <= 38 ? "sig-sell" : "sig-hold");
+      document.getElementById("techSummary").innerHTML = `
+        <div class="row" style="margin-bottom:6px">
+          <span class="muted">Đánh giá kỹ thuật (Vol x<strong>${s.vol_ratio ?? 1}</strong> · MACD: <strong>${s.macd_hist ?? "-"}</strong>)</span>
+          <span class="sig-badge ${sigCls}">${s.signal || "THEO DÕI"} (${s.score ?? 50}/100)</span>
+        </div>
+        <div class="muted">${(s.reasons && s.reasons.length) ? "• " + s.reasons.join(" · ") : "Chưa có tín hiệu đột biến."}</div>
+      `;
+
+      document.getElementById("ordEx").textContent = s.ex || "HOSE";
+      document.getElementById("ordTickHint").textContent = `Bước giá: ${hoseTick(s.price)}đ`;
+      document.getElementById("ordFloor").textContent = fmt(s.floor) + "đ";
+      document.getElementById("ordCur").textContent = fmt(s.price) + "đ";
+      document.getElementById("ordCeil").textContent = fmt(s.ceil) + "đ";
+      document.getElementById("ordPrice").value = s.price;
+      onOrderTypeChange();
+
+      const candles = await loadCandles(sym);
+      if (candles.length) {
+        candleSeries.setData(candles);
+        volSeries.setData(candles.map(d => ({
+          time: d.time, value: d.volume,
+          color: d.close >= d.open ? "rgba(34,197,94,0.35)" : "rgba(239,68,68,0.35)"
+        })));
+        ma20Series.setData(calcSMA(candles, 20));
+        ma50Series.setData(calcSMA(candles, 50));
+        if (clearMarkers) candleSeries.setMarkers([]);
+        drawPositionLines(sym);
+        chart.timeScale().fitContent();
+      }
+    }
+
+    function onOrderTypeChange() {
+      const s = stockMap[currentSym];
+      const isMP = document.getElementById("ordType").value === "MP";
+      const pInput = document.getElementById("ordPrice");
+      pInput.disabled = isMP;
+      if (isMP && s) pInput.value = s.price;
+      updateOrderPreview();
+    }
+
+    function setQuickQty(ratio) {
+      const s = stockMap[currentSym];
+      const p = Number(document.getElementById("ordPrice").value) || s?.price || 0;
+      if (p <= 0) return;
+      const feeMult = 1 + state.config.feePct / 100;
+      const lots = Math.floor((state.cash * ratio) / (p * 100 * feeMult));
+      document.getElementById("ordQty").value = Math.max(100, lots * 100);
+      updateOrderPreview();
+    }
+
+    function updateOrderPreview() {
+      const s = stockMap[currentSym];
+      if (!s) return;
+      const p = Number(document.getElementById("ordPrice").value) || 0;
+      const qty = parseInt(document.getElementById("ordQty").value) || 0;
+      const val = p * qty;
+      const buyFee = Math.round(val * state.config.feePct / 100);
+      const sellCost = Math.round(val * (state.config.feePct + state.config.taxPct) / 100);
+      const avail = getAvailableQty(currentSym);
+      const totalHold = state.holdings[currentSym]?.qty || 0;
+
+      document.getElementById("ordPreview").innerHTML = `
+        Giá trị lệnh: <strong style="color:var(--text)">${fmt(val)} đ</strong> · Phí mua: ${fmt(buyFee)} đ · Phí+thuế bán: ${fmt(sellCost)} đ<br>
+        Đang giữ ${currentSym}: <strong style="color:var(--text)">${fmt(totalHold)} CP</strong> (Khả dụng bán T+2.5: <strong class="up">${fmt(avail)} CP</strong>)
+      `;
+    }
+
+    function executeBuy(sym, qty, price, slPct, tpPct, tag = "THỦ CÔNG") {
+      const fee = Math.round(price * qty * state.config.feePct / 100);
+      const total = price * qty + fee;
+      if (total > state.cash) return { ok: false, msg: "Không đủ tiền mặt khả dụng!" };
+
+      state.cash -= total;
+      const now = Date.now();
+      const h = state.holdings[sym] || { qty: 0, avgPrice: 0, slPct, tpPct, lots: [] };
+      const newQty = h.qty + qty;
+      h.avgPrice = Math.round((h.qty * h.avgPrice + total) / newQty);
+      h.qty = newQty;
+      h.slPct = slPct;
+      h.tpPct = tpPct;
+      h.lots.push({ qty, price, buyTs: now, availTs: calcAvailableT25(now) });
+      state.holdings[sym] = h;
+
+      state.history.unshift({
+        time: new Date(now).toLocaleString("vi-VN"), side: "MUA", sym, qty, price, fee, total, tag
+      });
+      saveState();
+      if (sym === currentSym) drawPositionLines(sym);
+      return { ok: true, msg: `Khớp MUA ${fmt(qty)} ${sym} giá ${fmt(price)}đ (${tag})` };
+    }
+
+    function executeSell(sym, qty, price, tag = "THỦ CÔNG", ignorePendingId = null) {
+      const h = state.holdings[sym];
+      const avail = getAvailableQty(sym, ignorePendingId);
+      if (!h || h.qty < qty) return { ok: false, msg: "Không đủ cổ phiếu sở hữu!" };
+      if (avail < qty) return { ok: false, msg: `Chưa đủ hàng T+2.5! Khả dụng bán: ${fmt(avail)} CP` };
+
+      const gross = price * qty;
+      const feeTax = Math.round(gross * (state.config.feePct + state.config.taxPct) / 100);
+      const net = gross - feeTax;
+      const pnl = net - Math.round(h.avgPrice * qty);
+
+      let rem = qty;
+      const now = Date.now();
+      const newLots = [];
+      for (const lot of h.lots) {
+        const unlocked = !state.config.strictT25 || now >= lot.availTs;
+        if (rem > 0 && unlocked) {
+          if (lot.qty <= rem) { rem -= lot.qty; continue; }
+          else { lot.qty -= rem; rem = 0; }
+        }
+        newLots.push(lot);
+      }
+      h.lots = newLots;
+      h.qty -= qty;
+      if (h.qty <= 0) delete state.holdings[sym];
+
+      state.cash += net;
+      state.realizedPnl += pnl;
+      state.history.unshift({
+        time: new Date(now).toLocaleString("vi-VN"), side: "BÁN", sym, qty, price, fee: feeTax, total: net, pnl, tag
+      });
+      saveState();
+      if (sym === currentSym) drawPositionLines(sym);
+      return { ok: true, msg: `Khớp BÁN ${fmt(qty)} ${sym} giá ${fmt(price)}đ (${pnl >= 0 ? "+" : ""}${fmt(pnl)}đ)` };
+    }
+
+    function submitOrder(side) {
+      const s = stockMap[currentSym];
+      if (!s) return;
+      if (state.config.strictHours && !isMarketOpenNow()) {
+        return toast("Đang ngoài giờ giao dịch HOSE (Tắt khóa giờ trong Setup để test ngoài giờ).");
+      }
+
+      const type = document.getElementById("ordType").value;
+      const price = type === "MP" ? s.price : Number(document.getElementById("ordPrice").value);
+      const qty = parseInt(document.getElementById("ordQty").value);
+      const slPct = Number(document.getElementById("ordSL").value) || 7;
+      const tpPct = Number(document.getElementById("ordTP").value) || 15;
+
+      if (!qty || qty < 100 || qty % 100 !== 0) return toast("Khối lượng phải là lô chẵn bội số 100 CP!");
+      if (price < s.floor || price > s.ceil) return toast(`Giá đặt phải trong biên độ Sàn (${fmt(s.floor)}) – Trần (${fmt(s.ceil)})!`);
+      const tick = hoseTick(price);
+      if (type === "LO" && price % tick !== 0) return toast(`Sai bước giá HOSE! Mức giá này phải chia hết cho ${tick}đ.`);
+
+      const matchImmediately = type === "MP" || (side === "BUY" && price >= s.price) || (side === "SELL" && price <= s.price);
+      if (matchImmediately) {
+        const execPrice = type === "MP" ? s.price : (side === "BUY" ? Math.min(price, s.price) : Math.max(price, s.price));
+        const res = side === "BUY" ? executeBuy(currentSym, qty, execPrice, slPct, tpPct, type) : executeSell(currentSym, qty, execPrice, type);
+        toast(res.msg);
+      } else {
+        if (side === "BUY") {
+          const reserve = Math.round(price * qty * (1 + state.config.feePct / 100));
+          if (reserve > state.cash) return toast("Không đủ tiền mặt để phong tỏa lệnh chờ LO!");
+          state.cash -= reserve;
+          state.pendingOrders.push({ id: Date.now(), side, sym: currentSym, qty, price, reservedCash: reserve, slPct, tpPct, createdAt: new Date().toLocaleString("vi-VN") });
+          saveState();
+          toast(`Đã đặt lệnh chờ MUA LO ${fmt(qty)} ${currentSym} giá ${fmt(price)}đ`);
+        } else {
+          if (getAvailableQty(currentSym) < qty) return toast("Không đủ cổ phiếu khả dụng (trừ phần đang treo bán)!");
+          state.pendingOrders.push({ id: Date.now(), side, sym: currentSym, qty, price, reservedCash: 0, createdAt: new Date().toLocaleString("vi-VN") });
+          saveState();
+          toast(`Đã đặt lệnh chờ BÁN LO ${fmt(qty)} ${currentSym} giá ${fmt(price)}đ`);
+        }
+      }
+      renderAll();
+    }
+
+    function cancelPending(id) {
+      const idx = state.pendingOrders.findIndex(o => o.id === id);
+      if (idx === -1) return;
+      const ord = state.pendingOrders[idx];
+      if (ord.reservedCash) state.cash += ord.reservedCash;
+      state.pendingOrders.splice(idx, 1);
+      saveState();
+      renderAll();
+      toast("Đã hủy lệnh chờ LO.");
+    }
+
+    function processPendingOrders() {
+      let matched = 0;
+      const remaining = [];
+      for (const ord of state.pendingOrders) {
+        const s = stockMap[ord.sym];
+        if (!s) { remaining.push(ord); continue; }
+        if (ord.side === "BUY" && s.price <= ord.price) {
+          state.cash += ord.reservedCash;
+          const r = executeBuy(ord.sym, ord.qty, Math.min(ord.price, s.price), ord.slPct || 7, ord.tpPct || 15, "KHỚP LO");
+          if (r.ok) matched++; else { state.cash -= ord.reservedCash; remaining.push(ord); }
+        } else if (ord.side === "SELL" && s.price >= ord.price) {
+          const r = executeSell(ord.sym, ord.qty, Math.max(ord.price, s.price), "KHỚP LO", ord.id);
+          if (r.ok) matched++; else remaining.push(ord);
+        } else {
+          remaining.push(ord);
+        }
+      }
+      if (matched > 0) {
+        state.pendingOrders = remaining;
+        saveState();
+        toast(`Đã tự động khớp ${matched} lệnh chờ LO!`);
+      }
+    }
+
+    function saveBotConfig() {
+      state.bot.strategy = document.getElementById("botStrategy").value;
+      state.bot.maxAllocPct = Number(document.getElementById("botMaxAlloc").value) || 25;
+      state.bot.slPct = Number(document.getElementById("botSL").value) || 7;
+      state.bot.tpPct = Number(document.getElementById("botTP").value) || 15;
+      state.bot.autoExec = document.getElementById("botAutoExec").checked;
+      saveState();
+      renderBotPanel();
+    }
+
+    async function runBacktestCurrent() {
+      const candles = await loadCandles(currentSym);
+      if (candles.length < 60) return toast("Chưa đủ dữ liệu nến để chạy Backtest!");
+
+      const strat = state.bot.strategy;
+      const sl = state.bot.slPct / 100;
+      const tp = state.bot.tpPct / 100;
+      const feeBuy = state.config.feePct / 100;
+      const feeSell = (state.config.feePct + state.config.taxPct) / 100;
+
+      const rsiArr = calcRSISeries(candles, 14);
+      let cash = 100000000, qty = 0, entryPrice = 0, entryIdx = -1;
+      let peakNav = cash, maxDD = 0, wins = 0, losses = 0;
+      const markers = [];
+
+      for (let i = 50; i < candles.length; i++) {
+        const c = candles[i];
+        const ma20 = candles.slice(i - 19, i + 1).reduce((a, b) => a + b.close, 0) / 20;
+        const ma50 = candles.slice(i - 49, i + 1).reduce((a, b) => a + b.close, 0) / 50;
+        const avgVol = candles.slice(i - 20, i).reduce((a, b) => a + b.volume, 0) / 20;
+        const prevHigh20 = Math.max(...candles.slice(i - 20, i).map(x => x.high));
+        const prevLow10 = Math.min(...candles.slice(i - 10, i).map(x => x.low));
+        const rsi = rsiArr[i];
+
+        if (qty === 0) {
+          let buySig = false;
+          if (strat === "trend_rsi") {
+            buySig = c.close > ma50 && ma20 >= ma50 * 0.99 && rsi >= 35 && rsi <= 55 && c.close > candles[i - 1].close;
+          } else if (strat === "breakout_vol") {
+            buySig = c.close >= prevHigh20 && c.volume >= 1.4 * avgVol;
+          } else if (strat === "rsi_rebound") {
+            buySig = rsi !== null && rsi < 32 && c.close > c.open;
+          }
+          if (buySig) {
+            const lots = Math.floor(cash / (c.close * 100 * (1 + feeBuy)));
+            if (lots > 0) {
+              qty = lots * 100;
+              entryPrice = c.close;
+              entryIdx = i;
+              cash -= Math.round(qty * c.close * (1 + feeBuy));
+              markers.push({ time: c.time, position: "belowBar", color: "#22c55e", shape: "arrowUp", text: "MUA" });
+            }
+          }
+        } else if (i - entryIdx >= 2) {
+          const chg = (c.close - entryPrice) / entryPrice;
+          let sellSig = chg <= -sl || chg >= tp;
+          if (!sellSig && strat === "trend_rsi" && c.close < ma20 && chg > 0.02) sellSig = true;
+          if (!sellSig && strat === "breakout_vol" && c.close < prevLow10) sellSig = true;
+          if (!sellSig && strat === "rsi_rebound" && rsi > 65) sellSig = true;
+
+          if (sellSig) {
+            const net = Math.round(qty * c.close * (1 - feeSell));
+            if (net > qty * entryPrice) wins++; else losses++;
+            cash += net;
+            qty = 0;
+            markers.push({ time: c.time, position: "aboveBar", color: "#ef4444", shape: "arrowDown", text: chg >= 0 ? "CHỐT" : "CẮT" });
+          }
+        }
+
+        const nav = cash + qty * c.close;
+        if (nav > peakNav) peakNav = nav;
+        const dd = (peakNav - nav) / peakNav * 100;
+        if (dd > maxDD) maxDD = dd;
+      }
+
+      const finalNav = cash + qty * candles[candles.length - 1].close;
+      const stratRet = ((finalNav - 100000000) / 100000000 * 100).toFixed(2);
+      const bhRet = (((candles[candles.length - 1].close - candles[50].close) / candles[50].close) * 100).toFixed(2);
+      const totalTrades = wins + losses;
+      const winRate = totalTrades ? ((wins / totalTrades) * 100).toFixed(1) : "0";
+
+      candleSeries.setMarkers(markers);
+      document.getElementById("btResult").innerHTML = `
+        <div class="stat-box" style="border:1px solid var(--accent)">
+          <div style="font-weight:700;margin-bottom:6px">📊 Kết quả Backtest ${currentSym} (~100 phiên)</div>
+          <div class="grid2" style="font-size:12px">
+            <div>Lợi nhuận chiến lược: <strong class="${stratRet >= 0 ? 'up' : 'down'}">${stratRet >= 0 ? '+' : ''}${stratRet}%</strong></div>
+            <div>Mua & Giữ: <strong class="${bhRet >= 0 ? 'up' : 'down'}">${bhRet >= 0 ? '+' : ''}${bhRet}%</strong></div>
+            <div>Tỷ lệ thắng: <strong>${winRate}% (${wins}/${totalTrades} lệnh)</strong></div>
+            <div>Sụt giảm tối đa: <strong class="down">-${maxDD.toFixed(1)}%</strong></div>
+          </div>
+          <div class="muted" style="margin-top:6px">Mũi tên MUA/CHỐT/CẮT đã vẽ trên tab Biểu đồ!</div>
+        </div>
+      `;
+      toast(`Xong Backtest ${currentSym}! Xem mũi tên ở tab Biểu đồ.`);
+    }
+
+    function buildBotSuggestions() {
+      const suggestions = [];
+      const nav = calcTotalNav();
+      const maxPerStock = nav * (state.bot.maxAllocPct / 100);
+
+      for (const [sym, h] of Object.entries(state.holdings)) {
+        const s = stockMap[sym];
+        if (!s) continue;
+        const pct = ((s.price - h.avgPrice) / h.avgPrice) * 100;
+        const sl = -(h.slPct || state.bot.slPct);
+        const tp = (h.tpPct || state.bot.tpPct);
+        const avail = getAvailableQty(sym);
+        if (pct <= sl) {
+          suggestions.push({ side: "SELL", sym, qty: avail, price: s.price, reason: `Chạm Cắt lỗ (${pct.toFixed(1)}% ≤ ${sl}%)`, priority: 100 });
+        } else if (pct >= tp) {
+          suggestions.push({ side: "SELL", sym, qty: avail, price: s.price, reason: `Đạt Chốt lời (+${pct.toFixed(1)}% ≥ +${tp}%)`, priority: 95 });
+        }
+      }
+
+      const strat = state.bot.strategy;
+      for (const s of appData.stocks) {
+        if (state.holdings[s.symbol]) continue;
+        const matchStrat = (s.strategies || []).includes(strat) || s.score >= 70;
+        if (!matchStrat) continue;
+        const budget = Math.min(state.cash, maxPerStock);
+        const lots = Math.floor(budget / (s.price * 100 * (1 + state.config.feePct / 100)));
+        if (lots > 0) {
+          suggestions.push({
+            side: "BUY", sym: s.symbol, qty: lots * 100, price: s.price,
+            reason: `Điểm ${s.score}/100 · ${(s.reasons || []).slice(0, 2).join(", ")}`,
+            priority: s.score
+          });
+        }
+      }
+
+      suggestions.sort((a, b) => b.priority - a.priority);
+      return suggestions.slice(0, 6);
+    }
+
+    function runBotScan(forceExec = false) {
+      if (state.config.strictHours && !isMarketOpenNow()) {
+        if (forceExec) toast("Đang khóa ngoài giờ HOSE nên Bot tạm nghỉ.");
+        return;
+      }
+      const sugs = buildBotSuggestions();
+      const shouldExec = forceExec || (state.bot.autoExec && state.bot.lastRunAt !== appData.updated_at);
+      if (!shouldExec) return;
+
+      let count = 0;
+      for (const item of sugs) {
+        if (item.side === "SELL" && item.qty >= 100) {
+          const r = executeSell(item.sym, item.qty, item.price, "AUTO-BOT");
+          if (r.ok) {
+            state.botLogs.unshift({ time: new Date().toLocaleString("vi-VN"), text: `[BÁN] ${item.sym} (${fmt(item.qty)} CP) - ${item.reason}` });
+            count++;
+          }
+        } else if (item.side === "BUY" && item.qty >= 100 && count < 2) {
+          const r = executeBuy(item.sym, item.qty, item.price, state.bot.slPct, state.bot.tpPct, "AUTO-BOT");
+          if (r.ok) {
+            state.botLogs.unshift({ time: new Date().toLocaleString("vi-VN"), text: `[MUA] ${item.sym} (${fmt(item.qty)} CP) - ${item.reason}` });
+            count++;
+          }
+        }
+      }
+      state.bot.lastRunAt = appData.updated_at;
+      saveState();
+      renderAll();
+      if (forceExec) toast(count > 0 ? `Auto-Bot đã khớp ${count} lệnh!` : "Không có lệnh đủ điều kiện khớp lúc này.");
+    }
+
+    function execSuggestion(side, sym, qty, price) {
+      const r = side === "BUY"
+        ? executeBuy(sym, qty, price, state.bot.slPct, state.bot.tpPct, "DUYỆT BOT")
+        : executeSell(sym, qty, price, "DUYỆT BOT");
+      toast(r.msg);
+      renderAll();
+    }
+
+    function openSetupModal() {
+      document.getElementById("setInitCash").value = state.config.initialCapital;
+      document.getElementById("setFee").value = state.config.feePct;
+      document.getElementById("setTax").value = state.config.taxPct;
+      document.getElementById("setStrictT25").checked = state.config.strictT25;
+      document.getElementById("setStrictHours").checked = !!state.config.strictHours;
+      document.getElementById("setupModal").classList.add("open");
+    }
+    function closeSetupModal() { document.getElementById("setupModal").classList.remove("open"); }
+    function setPresetCash(val) { document.getElementById("setInitCash").value = val; }
+
+    function saveSettingsOnly() {
+      state.config.feePct = Math.max(0, Number(document.getElementById("setFee").value) || 0.15);
+      state.config.taxPct = Math.max(0, Number(document.getElementById("setTax").value) || 0.10);
+      state.config.strictT25 = document.getElementById("setStrictT25").checked;
+      state.config.strictHours = document.getElementById("setStrictHours").checked;
+      saveState();
+      updateMarketStatusBadge();
+      closeSetupModal();
+      renderAll();
+      toast("Đã lưu phí & luật giao dịch!");
+    }
+
+    function topupMoney() {
+      const add = Number(document.getElementById("topupCash").value) || 0;
+      if (add <= 0) return toast("Nhập số tiền muốn nạp thêm!");
+      state.cash += add;
+      state.config.initialCapital += add;
+      document.getElementById("topupCash").value = "";
+      saveState();
+      renderAll();
+      toast(`Đã nạp thêm ${fmt(add)} đ!`);
+    }
+
+    function resetWithNewCapital() {
+      const cap = Number(document.getElementById("setInitCash").value) || 100000000;
+      if (cap < 1000000) return toast("Vốn khởi tạo tối thiểu 1.000.000 đ!");
+      if (!confirm(`Tạo lại tài khoản với vốn ${fmt(cap)} đ? Danh mục cũ sẽ bị xóa.`)) return;
+      const oldCfg = {
+        initialCapital: cap,
+        feePct: Number(document.getElementById("setFee").value) || 0.15,
+        taxPct: Number(document.getElementById("setTax").value) || 0.10,
+        strictT25: document.getElementById("setStrictT25").checked,
+        strictHours: document.getElementById("setStrictHours").checked
+      };
+      state = defaultState(cap);
+      state.config = oldCfg;
+      saveState();
+      updateMarketStatusBadge();
+      closeSetupModal();
+      drawPositionLines(currentSym);
+      renderAll();
+      toast(`Đã tạo tài khoản mới ${fmt(cap)} đ!`);
+    }
+
+    function copyBackup() {
+      const txt = JSON.stringify(state);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => toast("Đã copy mã sao lưu vào bộ nhớ tạm!")).catch(() => prompt("Sao chép đoạn mã này:", txt));
+      } else {
+        prompt("Sao chép đoạn mã này:", txt);
+      }
+    }
+
+    function restoreBackup() {
+      const txt = prompt("Dán đoạn mã sao lưu JSON của bạn vào đây:");
+      if (!txt) return;
+      try {
+        const obj = JSON.parse(txt);
+        if (!obj.config || !obj.holdings) throw new Error("Invalid");
+        state = obj;
+        saveState();
+        closeSetupModal();
+        drawPositionLines(currentSym);
+        renderAll();
+        toast("Đã khôi phục tài khoản chơi thử!");
+      } catch (e) {
+        toast("Mã sao lưu không hợp lệ!");
+      }
+    }
+
+    function calcReservedCash() { return state.pendingOrders.reduce((s, o) => s + (o.reservedCash || 0), 0); }
+    function calcStockVal() { return Object.entries(state.holdings).reduce((sum, [sym, h]) => sum + (stockMap[sym]?.price || h.avgPrice) * h.qty, 0); }
+    function calcTotalNav() { return state.cash + calcReservedCash() + calcStockVal(); }
+
+    function renderRadar() {
+      const top = [...appData.stocks].sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 6);
+      document.getElementById("radarList").innerHTML = top.map(s => {
+        const cls = s.score >= 60 ? "sig-buy" : (s.score <= 38 ? "sig-sell" : "sig-hold");
+        return `
+          <div class="item-row" style="cursor:pointer" onclick="selectSymbol('${s.symbol}')">
+            <div class="row">
+              <div><strong>${s.symbol}</strong> <span class="muted">· ${s.name}</span></div>
+              <div><strong>${fmt(s.price)}đ</strong> <span class="sig-badge ${cls}">${s.signal} (${s.score})</span></div>
+            </div>
+            <div class="muted" style="margin-top:3px">${(s.reasons || []).join(" · ")}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderPending() {
+      document.getElementById("pendingCount").textContent = `${state.pendingOrders.length} lệnh`;
+      document.getElementById("pendingList").innerHTML = state.pendingOrders.map(o => `
+        <div class="item-row row">
+          <div>
+            <strong class="${o.side === 'BUY' ? 'up' : 'down'}">${o.side === 'BUY' ? 'MUA' : 'BÁN'} LO ${o.sym}</strong>
+            <div class="muted">${fmt(o.qty)} CP · Giá chờ ${fmt(o.price)}đ</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="cancelPending(${o.id})">Hủy</button>
+        </div>
+      `).join("") || "<p class='muted'>Không có lệnh LO nào đang chờ khớp.</p>";
+    }
+
+    function renderBotPanel() {
+      document.getElementById("botStrategy").value = state.bot.strategy;
+      document.getElementById("botMaxAlloc").value = state.bot.maxAllocPct;
+      document.getElementById("botSL").value = state.bot.slPct;
+      document.getElementById("botTP").value = state.bot.tpPct;
+      document.getElementById("botAutoExec").checked = state.bot.autoExec;
+
+      const b = document.getElementById("botStatusBadge");
+      b.className = "sig-badge " + (state.bot.autoExec ? "sig-buy" : "sig-hold");
+      b.textContent = state.bot.autoExec ? "Tự động: BẬT" : "Chỉ nhắc lệnh";
+
+      const sugs = buildBotSuggestions();
+      document.getElementById("botSuggestions").innerHTML = sugs.map(x => `
+        <div class="item-row">
+          <div class="row">
+            <div>
+              <span class="sig-badge ${x.side === 'BUY' ? 'sig-buy' : 'sig-sell'}">${x.side === 'BUY' ? 'ĐỀ XUẤT MUA' : 'ĐỀ XUẤT BÁN'}</span>
+              <strong style="margin-left:6px">${x.sym} · ${fmt(x.qty)} CP</strong>
+            </div>
+            <button class="btn btn-accent btn-sm" onclick="execSuggestion('${x.side}','${x.sym}',${x.qty},${x.price})">Khớp 1 chạm</button>
+          </div>
+          <div class="muted" style="margin-top:4px">Giá ${fmt(x.price)}đ · ${x.reason}</div>
+        </div>
+      `).join("") || "<p class='muted'>Chưa có mã nào thỏa mãn điều kiện vào/ra lệnh của chiến lược này.</p>";
+
+      document.getElementById("botLogs").innerHTML = state.botLogs.slice(0, 15).map(l => `
+        <div class="item-row">
+          <div style="font-size:12px">${l.text}</div>
+          <div class="muted">${l.time}</div>
+        </div>
+      `).join("") || "<p class='muted'>Chưa có nhật ký tự động.</p>";
+    }
+
+    function renderPortfolio() {
+      const nav = calcTotalNav();
+      const reserved = calcReservedCash();
+      const sVal = calcStockVal();
+      const totalPnl = nav - state.config.initialCapital;
+      const totalPct = state.config.initialCapital > 0 ? (totalPnl / state.config.initialCapital * 100).toFixed(2) : "0.00";
+      const cls = totalPnl > 0 ? "up" : (totalPnl < 0 ? "down" : "flat");
+
+      document.getElementById("hdrNav").textContent = fmt(nav) + " đ";
+      document.getElementById("hdrCash").textContent = fmt(state.cash) + " đ";
+      document.getElementById("hdrPnl").innerHTML = `<span class="${cls}">${totalPnl >= 0 ? "+" : ""}${totalPct}%</span>`;
+
+      document.getElementById("portRuleLbl").textContent = `T+2.5: ${state.config.strictT25 ? "Bật" : "Tắt"} · Phí ${state.config.feePct}%`;
+      document.getElementById("pNav").textContent = fmt(nav) + " đ";
+      document.getElementById("pTotalPnl").innerHTML = `<span class="${cls}">${totalPnl >= 0 ? "+" : ""}${fmt(totalPnl)}đ (${totalPct}%)</span>`;
+      document.getElementById("pCash").textContent = fmt(state.cash) + " đ";
+      document.getElementById("pReserved").textContent = fmt(reserved) + " đ";
+      document.getElementById("pStockVal").textContent = fmt(sVal) + " đ";
+      const rCls = state.realizedPnl >= 0 ? "up" : "down";
+      document.getElementById("pRealized").innerHTML = `<span class="${rCls}">${state.realizedPnl >= 0 ? "+" : ""}${fmt(state.realizedPnl)} đ</span>`;
+
+      const now = Date.now();
+      document.getElementById("holdingsList").innerHTML = Object.entries(state.holdings).map(([sym, h]) => {
+        const cur = stockMap[sym]?.price || h.avgPrice;
+        const pnl = (cur - h.avgPrice) * h.qty;
+        const pct = ((cur - h.avgPrice) / h.avgPrice * 100).toFixed(2);
+        const c = pnl >= 0 ? "up" : "down";
+        const avail = getAvailableQty(sym);
+        const locked = h.qty - avail;
+        const nextUnlock = (h.lots || []).filter(l => l.availTs > now).sort((a, b) => a.availTs - b.availTs)[0];
+        const unlockStr = nextUnlock ? new Date(nextUnlock.availTs).toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+
+        return `
+          <div class="item-row" style="cursor:pointer" onclick="selectSymbol('${sym}'); switchView('order')">
+            <div class="row">
+              <strong>${sym} <span class="muted">(${fmt(h.qty)} CP)</span></strong>
+              <strong class="${c}">${pnl >= 0 ? "+" : ""}${fmt(pnl)}đ (${pct}%)</strong>
+            </div>
+            <div class="row muted" style="margin-top:3px">
+              <span>Giá vốn: ${fmt(h.avgPrice)} · Thị giá: ${fmt(cur)}</span>
+              <span>SL -${h.slPct || state.bot.slPct}% / TP +${h.tpPct || state.bot.tpPct}%</span>
+            </div>
+            <div class="muted" style="margin-top:3px">
+              Khả dụng bán: <strong class="up">${fmt(avail)}</strong>${locked > 0 ? ` · Chờ về/Treo bán: <strong class="flat">${fmt(locked)}</strong>${unlockStr ? ` (về ${unlockStr})` : ""}` : ""}
+            </div>
+          </div>`;
+      }).join("") || "<p class='muted'>Chưa nắm giữ mã cổ phiếu nào.</p>";
+
+      document.getElementById("historyList").innerHTML = state.history.slice(0, 30).map(x => `
+        <div class="item-row">
+          <div class="row">
+            <strong class="${x.side === 'MUA' ? 'up' : 'down'}">${x.side} ${x.sym} · ${fmt(x.qty)} CP</strong>
+            <strong>${fmt(x.price)} đ</strong>
+          </div>
+          <div class="row muted" style="margin-top:2px">
+            <span>${x.time} · ${x.tag || ""}</span>
+            <span>${x.pnl !== undefined ? `Lãi/Lỗ: ${x.pnl >= 0 ? "+" : ""}${fmt(x.pnl)}đ` : `Tổng: ${fmt(x.total)}đ`}</span>
+          </div>
+        </div>
+      `).join("") || "<p class='muted'>Chưa có giao dịch nào.</p>";
+    }
+
+    function renderAll() {
+      renderPortfolio();
+      renderPending();
+      renderBotPanel();
+      updateOrderPreview();
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".bnav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      document.getElementById("bn-" + name).classList.add("active");
+      if (name === "chart") {
+        const wrap = document.getElementById("chartWrap");
+        if (chart && wrap.clientWidth > 0) {
+          chart.applyOptions({ width: wrap.clientWidth });
+          chart.timeScale().fitContent();
+        }
+      }
+      if (name === "order") updateOrderPreview();
+      if (name === "bot") renderBotPanel();
+      if (name === "port") renderPortfolio();
+    }
+
+    async function init() {
+      updateMarketStatusBadge();
+      initChart();
+      try {
+        const res = await fetch("./data.json?t=" + Date.now());
+        appData = await res.json();
+        (appData.stocks || []).forEach(s => stockMap[s.symbol] = s);
+
+        if (appData.stocks.length) {
+          document.getElementById("dataSrcLbl").textContent = appData.stocks[0].source || "";
+        }
+        document.getElementById("symSelect").innerHTML = appData.stocks.map(s =>
+          `<option value="${s.symbol}">${s.symbol} - ${s.name} (${s.score ?? 50}đ)</option>`
+        ).join("");
+
+        processPendingOrders();
+        runBotScan(false);
+        renderRadar();
+        renderAll();
+
+        const urlSym = new URLSearchParams(location.search).get("sym");
+        const startSym = (urlSym && stockMap[urlSym]) ? urlSym : (appData.stocks[0]?.symbol || "HPG");
+        await selectSymbol(startSym);
+      } catch (e) {
+        toast("Lỗi tải data.json — hãy chạy GitHub Actions trước!");
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

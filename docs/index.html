@@ -5,51 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Kinh Tế & Chứng Khoán</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b1120" />
   <style>
     :root {
-      --bg: #0f172a; --card: #1e293b; --text: #f1f5f9;
-      --muted: #94a3b8; --green: #22c55e; --red: #ef4444; --yellow: #eab308; --accent: #38bdf8;
+      --bg: #0b1120; --card: #131c31; --border: #23304c; --text: #f1f5f9;
+      --muted: #94a3b8; --green: #22c55e; --red: #ef4444; --yellow: #eab308;
+      --ceil: #c084fc; --floor: #38bdf8; --accent: #38bdf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
-    header { position: sticky; top: 0; z-index: 10; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px); padding: 14px 16px; border-bottom: 1px solid #334155; }
-    header h1 { font-size: 18px; font-weight: 700; }
-    #updated { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .tabs { display: flex; gap: 8px; margin-top: 10px; }
-    .tab-btn { flex: 1; padding: 8px; border: none; border-radius: 8px; background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer; }
-    .tab-btn.active { background: var(--accent); color: #0f172a; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11, 17, 32, 0.96); backdrop-filter: blur(8px); padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 17px; font-weight: 700; }
+    .sub-bar { font-size: 12px; margin-top: 4px; color: var(--muted); display: flex; justify-content: space-between; }
+    .tabs { display: flex; gap: 6px; margin-top: 10px; }
+    .tab-btn { flex: 1; padding: 8px 4px; border: 1px solid var(--border); border-radius: 9px; background: var(--card); color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; text-align: center; text-decoration: none; }
+    .tab-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
     .container { max-width: 720px; margin: 0 auto; padding: 14px 16px; }
     .section { display: none; }
     .section.active { display: block; }
-
-    /* Ô tìm kiếm & Bộ lọc chip */
-    .search-box { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: var(--card); color: var(--text); margin-bottom: 10px; font-size: 14px; }
+    .search-box { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); margin-bottom: 10px; font-size: 14px; }
     .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 6px; -webkit-overflow-scrolling: touch; }
-    .chip { white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 12px; border: 1px solid #334155; cursor: pointer; }
-    .chip.active { background: #334155; color: #fff; border-color: var(--accent); }
+    .chip { white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 12px; border: 1px solid var(--border); cursor: pointer; }
+    .chip.active { background: #1e293b; color: #fff; border-color: var(--accent); }
 
-    /* Bảng giá */
-    .stock-card { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; border: 1px solid transparent; }
+    .stock-card { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; border: 1px solid var(--border); }
     .stock-card.open { border-color: var(--accent); }
     .stock-header { display: flex; justify-content: space-between; align-items: center; }
-    .stock-left .sym { font-size: 17px; font-weight: 700; }
-    .stock-left .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .stock-left { display: flex; align-items: center; gap: 10px; }
+    .star-btn { background: none; border: none; font-size: 18px; color: #475569; cursor: pointer; }
+    .star-btn.fav { color: var(--yellow); }
+    .sym { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .sig-tag { font-size: 10px; padding: 2px 6px; border-radius: 5px; font-weight: 700; }
+    .sig-buy { background: rgba(34,197,94,0.2); color: var(--green); }
+    .sig-sell { background: rgba(239,68,68,0.2); color: var(--red); }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .stock-right { text-align: right; }
-    .stock-right .price { font-size: 17px; font-weight: 700; }
-    .stock-right .chg { font-size: 13px; font-weight: 600; margin-top: 2px; }
+    .price { font-size: 16px; font-weight: 700; }
+    .chg { font-size: 12px; font-weight: 600; margin-top: 2px; }
     .up { color: var(--green); } .down { color: var(--red); } .flat { color: var(--yellow); }
+    .ceil { color: var(--ceil); } .floor { color: var(--floor); }
 
-    .stock-detail { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px solid #334155; }
+    .stock-detail { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
     .stock-card.open .stock-detail { display: block; }
-    .detail-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .detail-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
     .detail-row strong { color: var(--text); }
-    .action-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    .act-btn { flex: 1; text-align: center; text-decoration: none; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; background: #334155; color: var(--text); border: none; cursor: pointer; }
-    .act-btn.primary { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
+    .action-btns { display: flex; gap: 6px; }
+    .act-btn { flex: 1; text-align: center; text-decoration: none; padding: 8px 6px; border-radius: 8px; font-size: 12px; font-weight: 600; background: #1e293b; color: var(--text); border: none; cursor: pointer; }
+    .act-btn.primary { background: var(--accent); color: #0b1120; }
 
-    /* Tin tức */
-    .news-card { display: block; text-decoration: none; color: inherit; background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+    .news-card { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
     .news-title { font-size: 15px; line-height: 1.4; font-weight: 600; }
     .news-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 8px; }
     .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
@@ -58,25 +63,30 @@
 </head>
 <body>
   <header>
-    <h1>📊 Kinh Tế – Xây Dựng – Chứng Khoán</h1>
-    <div id="updated">Đang tải dữ liệu...</div>
+    <div class="top-row">
+      <h1>📊 Kinh Tế & Chứng Khoán</h1>
+      <span id="vnindexBox" style="font-size:13px;font-weight:700"></span>
+    </div>
+    <div class="sub-bar">
+      <span id="updated">Đang tải...</span>
+      <span id="srcTag"></span>
+    </div>
     <div class="tabs">
       <button id="btn-news" class="tab-btn active" onclick="switchTab('news', this)">📰 Tin tức</button>
       <button id="btn-stocks" class="tab-btn" onclick="switchTab('stocks', this)">📈 Bảng giá</button>
+      <a class="tab-btn" href="./trade.html">🎮 Chơi thử & Bot</a>
     </div>
   </header>
 
   <main class="container">
-    <!-- TAB TIN TỨC -->
     <section id="tab-news" class="section active">
-      <input type="text" id="searchInput" class="search-box" placeholder="Tìm tin theo từ khóa (thép, xi măng, HPG, lãi suất...)" oninput="renderNews()" />
+      <input type="text" id="searchInput" class="search-box" placeholder="Tìm tin (thép, xi măng, HPG, lãi suất...)" oninput="renderNews()" />
       <div id="categoryChips" class="chips"></div>
       <div id="newsList"></div>
     </section>
 
-    <!-- TAB BẢNG GIÁ -->
     <section id="tab-stocks" class="section">
-      <input type="text" id="stockSearch" class="search-box" placeholder="Tìm mã CP (VD: HPG, SSI, VHM...) hoặc gõ mã bất kỳ" oninput="renderStocks()" />
+      <input type="text" id="stockSearch" class="search-box" placeholder="Tìm mã CP (HPG, CTD, SSI...) hoặc gõ mã bất kỳ" oninput="renderStocks()" />
       <div id="sectorChips" class="chips"></div>
       <div id="stockList"></div>
     </section>
@@ -86,6 +96,7 @@
     let appData = { stocks: [], news: [] };
     let selectedCat = "Tất cả";
     let selectedSector = "Tất cả";
+    let favs = JSON.parse(localStorage.getItem("finnews_favs") || "[]");
 
     function switchTab(name, btn) {
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
@@ -94,12 +105,14 @@
       btn.classList.add("active");
     }
 
-    function formatVND(num) {
-      return Number(num).toLocaleString("vi-VN");
-    }
+    const fmt = n => Number(n || 0).toLocaleString("vi-VN");
+    function toggleStock(el) { el.classList.toggle("open"); }
 
-    function toggleStock(el) {
-      el.classList.toggle("open");
+    function toggleFav(sym, event) {
+      event.stopPropagation();
+      favs = favs.includes(sym) ? favs.filter(x => x !== sym) : [...favs, sym];
+      localStorage.setItem("finnews_favs", JSON.stringify(favs));
+      renderStocks();
     }
 
     function filterNewsBySymbol(symbol, event) {
@@ -107,81 +120,76 @@
       selectedCat = "Tất cả";
       document.getElementById("searchInput").value = symbol;
       switchTab("news", document.getElementById("btn-news"));
-      renderChips();
-      renderNews();
+      renderChips(); renderNews();
     }
 
     function renderSectorChips() {
-      const sectors = ["Tất cả", "Tăng giá 🟢", "Giảm giá 🔴", ...new Set(appData.stocks.map(s => s.sector))];
+      const sectors = ["Tất cả", "🔥 Tín hiệu MUA", "⭐ Yêu thích", "Tăng 🟢", "Giảm 🔴", ...new Set(appData.stocks.map(s => s.sector))];
       document.getElementById("sectorChips").innerHTML = sectors.map(sec => `
         <button class="chip ${sec === selectedSector ? 'active' : ''}" onclick="setSector('${sec}')">${sec}</button>
       `).join("");
     }
-
-    function setSector(sec) {
-      selectedSector = sec;
-      renderSectorChips();
-      renderStocks();
-    }
+    function setSector(sec) { selectedSector = sec; renderSectorChips(); renderStocks(); }
 
     function renderStocks() {
       const box = document.getElementById("stockList");
       const q = document.getElementById("stockSearch").value.trim().toUpperCase();
 
-      const filtered = appData.stocks.filter(s => {
+      let filtered = appData.stocks.filter(s => {
         const matchSec = selectedSector === "Tất cả"
-          || (selectedSector === "Tăng giá 🟢" && s.change > 0)
-          || (selectedSector === "Giảm giá 🔴" && s.change < 0)
+          || (selectedSector === "🔥 Tín hiệu MUA" && (s.score || 0) >= 60)
+          || (selectedSector === "⭐ Yêu thích" && favs.includes(s.symbol))
+          || (selectedSector === "Tăng 🟢" && s.change > 0)
+          || (selectedSector === "Giảm 🔴" && s.change < 0)
           || s.sector === selectedSector;
         const matchQ = !q || s.symbol.includes(q) || s.name.toUpperCase().includes(q) || s.sector.toUpperCase().includes(q);
         return matchSec && matchQ;
       });
 
+      filtered.sort((a, b) => (favs.includes(b.symbol) ? 1 : 0) - (favs.includes(a.symbol) ? 1 : 0));
+
       if (!filtered.length) {
         if (q.length >= 2 && q.length <= 5 && /^[A-Z0-9]+$/.test(q)) {
-          box.innerHTML = `
-            <div class="stock-card open">
-              <div class="stock-left">
-                <div class="sym">Tra cứu nhanh mã: ${q}</div>
-                <div class="meta">Mã này chưa có trong danh sách 35 mã mặc định</div>
-              </div>
-              <div class="stock-detail" style="display:block">
-                <div class="action-btns">
-                  <a class="act-btn primary" href="https://fireant.vn/ma-chung-khoan/${q}" target="_blank">📊 Xem ${q} trên FireAnt</a>
-                  <a class="act-btn" href="https://simplize.vn/co-phieu/${q}" target="_blank">📑 Xem ${q} trên Simplize</a>
-                </div>
-              </div>
-            </div>`;
+          box.innerHTML = `<div class="stock-card open"><div class="sym">Tra cứu nhanh: ${q}</div>
+            <div class="action-btns" style="margin-top:10px">
+              <a class="act-btn primary" href="https://fireant.vn/ma-chung-khoan/${q}" target="_blank">📊 FireAnt</a>
+              <a class="act-btn" href="https://simplize.vn/co-phieu/${q}" target="_blank">📑 Simplize</a>
+            </div></div>`;
         } else {
-          box.innerHTML = "<p style='color:#94a3b8'>Không tìm thấy mã cổ phiếu phù hợp.</p>";
+          box.innerHTML = "<p style='color:#94a3b8'>Không tìm thấy mã phù hợp.</p>";
         }
         return;
       }
 
       box.innerHTML = filtered.map(s => {
-        const cls = s.change > 0 ? "up" : (s.change < 0 ? "down" : "flat");
+        const cls = (s.ceil && s.price >= s.ceil) ? "ceil" : ((s.floor && s.price <= s.floor) ? "floor" : (s.change > 0 ? "up" : (s.change < 0 ? "down" : "flat")));
         const sign = s.change > 0 ? "+" : "";
+        const isFav = favs.includes(s.symbol);
+        const sigTag = (s.score >= 60) ? `<span class="sig-tag sig-buy">${s.signal}</span>` : ((s.score <= 38) ? `<span class="sig-tag sig-sell">YẾU</span>` : "");
         return `
           <div class="stock-card" onclick="toggleStock(this)">
             <div class="stock-header">
               <div class="stock-left">
-                <div class="sym">${s.symbol}</div>
-                <div class="meta">${s.name} · ${s.sector}</div>
+                <button class="star-btn ${isFav ? 'fav' : ''}" onclick="toggleFav('${s.symbol}', event)">${isFav ? '★' : '☆'}</button>
+                <div>
+                  <div class="sym">${s.symbol} ${sigTag}</div>
+                  <div class="meta">${s.name} · ${s.sector}</div>
+                </div>
               </div>
               <div class="stock-right">
-                <div class="price ${cls}">${formatVND(s.price)} đ</div>
-                <div class="chg ${cls}">${sign}${formatVND(s.change)} (${sign}${s.change_pct}%)</div>
+                <div class="price ${cls}">${fmt(s.price)} đ</div>
+                <div class="chg ${cls}">${sign}${fmt(s.change)} (${sign}${s.change_pct}%)</div>
               </div>
             </div>
             <div class="stock-detail">
               <div class="detail-row">
-                <span>Khối lượng phiên gần nhất:</span>
-                <strong>${formatVND(s.volume)} CP</strong>
+                <span>Trần: <strong class="ceil">${fmt(s.ceil)}</strong> · Sàn: <strong class="floor">${fmt(s.floor)}</strong></span>
+                <span>RSI: <strong>${s.rsi ?? "-"}</strong> · Điểm: <strong>${s.score ?? 50}</strong></span>
               </div>
               <div class="action-btns">
-                <a class="act-btn primary" href="https://fireant.vn/ma-chung-khoan/${s.symbol}" target="_blank" onclick="event.stopPropagation()">📊 FireAnt</a>
-                <a class="act-btn" href="https://simplize.vn/co-phieu/${s.symbol}" target="_blank" onclick="event.stopPropagation()">📑 Simplize</a>
-                <button class="act-btn" onclick="filterNewsBySymbol('${s.symbol}', event)">📰 Tin ${s.symbol}</button>
+                <a class="act-btn primary" href="./trade.html?sym=${s.symbol}" onclick="event.stopPropagation()">📈 Biểu đồ & Mua thử</a>
+                <a class="act-btn" href="https://fireant.vn/ma-chung-khoan/${s.symbol}" target="_blank" onclick="event.stopPropagation()">FireAnt</a>
+                <button class="act-btn" onclick="filterNewsBySymbol('${s.symbol}', event)">📰 Tin</button>
               </div>
             </div>
           </div>`;
@@ -194,31 +202,20 @@
         <button class="chip ${c === selectedCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>
       `).join("");
     }
-
-    function setCat(c) {
-      selectedCat = c;
-      renderChips();
-      renderNews();
-    }
+    function setCat(c) { selectedCat = c; renderChips(); renderNews(); }
 
     function renderNews() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
       const filtered = appData.news.filter(n => {
-        const matchCat = selectedCat === "Tất cả"
-          || (selectedCat === "Nổi bật" && n.tags.length > 0)
-          || n.category === selectedCat;
+        const matchCat = selectedCat === "Tất cả" || (selectedCat === "Nổi bật" && n.tags.length > 0) || n.category === selectedCat;
         const matchQ = !q || n.title.toLowerCase().includes(q) || n.source.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
-
       document.getElementById("newsList").innerHTML = filtered.map(n => `
         <a class="news-card" href="${n.link}" target="_blank" rel="noopener">
           <div class="news-title">${n.title}</div>
           ${n.tags.length ? `<div class="tags">${n.tags.map(t => `<span class="tag">#${t}</span>`).join("")}</div>` : ""}
-          <div class="news-meta">
-            <span>${n.source}</span>
-            <span>${n.published}</span>
-          </div>
+          <div class="news-meta"><span>${n.source}</span><span>${n.published}</span></div>
         </a>
       `).join("") || "<p style='color:#94a3b8'>Không tìm thấy bài viết phù hợp.</p>";
     }
@@ -227,13 +224,21 @@
       try {
         const res = await fetch("./data.json?t=" + Date.now());
         appData = await res.json();
-        document.getElementById("updated").textContent = "Cập nhật lúc: " + appData.updated_at;
+        document.getElementById("updated").textContent = "Cập nhật: " + appData.updated_at;
+        if (appData.stocks && appData.stocks.length) {
+          document.getElementById("srcTag").textContent = appData.stocks[0].source || "";
+        }
+        if (appData.vnindex) {
+          const v = appData.vnindex;
+          const cls = v.change > 0 ? "up" : (v.change < 0 ? "down" : "flat");
+          document.getElementById("vnindexBox").innerHTML = `<span class="${cls}">VNI ${v.value} (${v.change >= 0 ? '+' : ''}${v.change_pct}%)</span>`;
+        }
         renderSectorChips();
         renderStocks();
         renderChips();
         renderNews();
       } catch (e) {
-        document.getElementById("updated").textContent = "Lỗi tải data.json — hãy chạy GitHub Actions trước.";
+        document.getElementById("updated").textContent = "Lỗi tải data.json — hãy chạy GitHub Actions.";
       }
     }
     init();
