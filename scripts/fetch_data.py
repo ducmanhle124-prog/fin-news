@@ -1,6 +1,7 @@
 import json
 import math
 import os
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 import feedparser
 import requests
@@ -47,17 +48,45 @@ WATCHLIST = [
     {"symbol": "POW", "yahoo": "POW.VN", "ex": "HOSE", "name": "PV Power", "sector": "Dầu khí - Điện"},
 ]
 
+
+def gn_rss(domain, lang="vi"):
+    if lang == "en":
+        return f"https://news.google.com/rss/search?q=site:{domain}&hl=en-US&gl=US&ceid=US:en"
+    return f"https://news.google.com/rss/search?q=site:{domain}&hl=vi&gl=VN&ceid=VN:vi"
+
+
+# 18 LUỒNG TIN TỰ ĐỘNG (RSS chính chủ + Google News RSS chống chặn bot)
 RSS_FEEDS = [
-    {"source": "VnExpress Kinh doanh", "category": "Kinh tế", "url": "https://vnexpress.net/rss/kinh-doanh.rss"},
-    {"source": "CafeF Thị trường CK", "category": "Chứng khoán", "url": "https://cafef.vn/thi-truong-chung-khoan.rss"},
-    {"source": "CafeF BĐS", "category": "Xây dựng - BĐS", "url": "https://cafef.vn/bat-dong-san.rss"},
-    {"source": "CafeF Kinh tế vĩ mô", "category": "Kinh tế", "url": "https://cafef.vn/vi-mo-dau-tu.rss"},
-    {"source": "Báo Đầu Tư", "category": "Kinh tế", "url": "https://baodautu.vn/kinh-te.rss"},
+    # Chứng khoán Việt Nam
+    {"source": "CafeF", "category": "Chứng khoán", "url": "https://cafef.vn/thi-truong-chung-khoan.rss"},
+    {"source": "Vietstock", "category": "Chứng khoán", "url": "https://vietstock.vn/144/chung-khoan.rss"},
+    {"source": "VnEconomy", "category": "Chứng khoán", "url": "https://vneconomy.vn/chung-khoan.rss"},
+    {"source": "Tin Nhanh CK", "category": "Chứng khoán", "url": gn_rss("tinnhanhchungkhoan.vn")},
+    {"source": "VietnamBiz", "category": "Chứng khoán", "url": gn_rss("vietnambiz.vn")},
+    {"source": "Investing VN", "category": "Chứng khoán", "url": "https://vn.investing.com/rss/news.rss"},
+    # Kinh tế - Vĩ mô - Tài chính
+    {"source": "CafeF", "category": "Kinh tế - Vĩ mô", "url": "https://cafef.vn/vi-mo-dau-tu.rss"},
+    {"source": "VnEconomy", "category": "Kinh tế - Vĩ mô", "url": "https://vneconomy.vn/tai-chinh.rss"},
+    {"source": "FiLi", "category": "Kinh tế - Vĩ mô", "url": gn_rss("fili.vn")},
+    {"source": "VietnamFinance", "category": "Kinh tế - Vĩ mô", "url": gn_rss("vietnamfinance.vn")},
+    {"source": "Công Thương", "category": "Kinh tế - Vĩ mô", "url": gn_rss("kinhte.congthuong.vn")},
+    {"source": "VietTimes", "category": "Kinh tế - Vĩ mô", "url": gn_rss("viettimes.vn")},
+    {"source": "Forbes VN", "category": "Kinh tế - Vĩ mô", "url": "https://forbes.vn/feed/"},
+    {"source": "BBW", "category": "Kinh tế - Vĩ mô", "url": gn_rss("bbw.vn")},
+    {"source": "Cục Thống Kê", "category": "Kinh tế - Vĩ mô", "url": gn_rss("nso.gov.vn")},
+    # Xây dựng - Bất động sản
+    {"source": "CafeF", "category": "Xây dựng - BĐS", "url": "https://cafef.vn/bat-dong-san.rss"},
+    {"source": "VnExpress", "category": "Xây dựng - BĐS", "url": "https://vnexpress.net/rss/kinh-doanh.rss"},
+    # Quốc tế
+    {"source": "Financial Times", "category": "Quốc tế", "url": "https://www.ft.com/rss/home"},
+    {"source": "The Economist", "category": "Quốc tế", "url": "https://www.economist.com/finance-and-economics/rss.xml"},
+    {"source": "Business Insider", "category": "Quốc tế", "url": gn_rss("businessinsider.com", "en")},
 ]
 
 HIGHLIGHT_KEYWORDS = [
     "thép", "xi măng", "vật liệu", "xây dựng", "đầu tư công", "hạ tầng",
-    "lãi suất", "tỷ giá", "bất động sản", "HPG", "CTD", "VCG", "FPT", "VCB", "SSI", "VHM"
+    "lãi suất", "tỷ giá", "GDP", "CPI", "Fed", "bất động sản",
+    "HPG", "CTD", "VCG", "FPT", "VCB", "SSI", "VHM"
 ]
 
 
@@ -81,7 +110,6 @@ def calc_band(ref_price, ex="HOSE"):
 
 
 def fetch_vps_board(symbols):
-    """Lấy bảng giá chính thống 1 lượt từ VPS (nguồn Sở GDCK VN)."""
     board = {}
     try:
         url = "https://bgapidatafeed.vps.com.vn/getliststockdata/" + ",".join(symbols)
@@ -119,7 +147,6 @@ def fetch_vps_board(symbols):
 
 
 def fetch_vnindex():
-    """Ưu tiên lấy VN-Index từ VPS, dự phòng sang Yahoo Finance."""
     try:
         resp = requests.get(
             "https://bgapidatafeed.vps.com.vn/getlistindexdetail/10",
@@ -369,37 +396,72 @@ def detect_tags(text):
     return [kw for kw in HIGHLIGHT_KEYWORDS if kw.lower() in lower_text][:3]
 
 
-def fetch_news(max_per_feed=12):
-    articles = []
+def _fetch_one_feed(feed_cfg, max_per_feed=8):
+    items = []
+    try:
+        resp = requests.get(
+            feed_cfg["url"],
+            timeout=6,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; FinNewsBot/1.0)"},
+        )
+        if resp.status_code != 200:
+            return items
+        parsed = feedparser.parse(resp.content)
+        for entry in parsed.entries[:max_per_feed]:
+            link = entry.get("link", "").strip()
+            title = entry.get("title", "").strip()
+            if not link or not title:
+                continue
+            # Làm sạch hậu tố " - Tên báo" của Google News cho gọn mắt
+            if " - " in title and "news.google.com" in feed_cfg["url"]:
+                title = title.rsplit(" - ", 1)[0].strip()
+
+            published_ts = 0
+            published_str = ""
+            if hasattr(entry, "published_parsed") and entry.published_parsed:
+                dt = datetime(*entry.published_parsed[:6], tzinfo=timezone.utc).astimezone(VN_TZ)
+                published_ts = int(dt.timestamp())
+                published_str = dt.strftime("%d/%m %H:%M")
+
+            items.append({
+                "title": title,
+                "link": link,
+                "source": feed_cfg["source"],
+                "category": feed_cfg["category"],
+                "published": published_str,
+                "timestamp": published_ts,
+                "tags": detect_tags(title),
+            })
+    except Exception as e:
+        print(f"[WARN] Bỏ qua nguồn {feed_cfg['source']}: {e}")
+    return items
+
+
+def fetch_news(max_per_feed=8):
+    """Tải song song 20 luồng RSS (timeout 6s/luồng -> xong trong ~5 giây, không nghẽn)."""
+    raw_articles = []
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        futures = [pool.submit(_fetch_one_feed, cfg, max_per_feed) for cfg in RSS_FEEDS]
+        for fut in as_completed(futures):
+            try:
+                raw_articles.extend(fut.result())
+            except Exception:
+                pass
+
+    # Lọc trùng theo tiêu đề và link
     seen_links = set()
-    for feed_cfg in RSS_FEEDS:
-        try:
-            parsed = feedparser.parse(feed_cfg["url"])
-            for entry in parsed.entries[:max_per_feed]:
-                link = entry.get("link", "").strip()
-                title = entry.get("title", "").strip()
-                if not link or not title or link in seen_links:
-                    continue
-                seen_links.add(link)
-                published_ts = 0
-                published_str = ""
-                if hasattr(entry, "published_parsed") and entry.published_parsed:
-                    dt = datetime(*entry.published_parsed[:6], tzinfo=timezone.utc).astimezone(VN_TZ)
-                    published_ts = int(dt.timestamp())
-                    published_str = dt.strftime("%d/%m %H:%M")
-                articles.append({
-                    "title": title,
-                    "link": link,
-                    "source": feed_cfg["source"],
-                    "category": feed_cfg["category"],
-                    "published": published_str,
-                    "timestamp": published_ts,
-                    "tags": detect_tags(title),
-                })
-        except Exception as e:
-            print(f"[WARN] Lỗi đọc RSS {feed_cfg['source']}: {e}")
-    articles.sort(key=lambda x: x["timestamp"], reverse=True)
-    return articles[:80]
+    seen_titles = set()
+    articles = []
+    raw_articles.sort(key=lambda x: x["timestamp"], reverse=True)
+    for art in raw_articles:
+        t_key = art["title"].lower()[:70]
+        if art["link"] in seen_links or t_key in seen_titles:
+            continue
+        seen_links.add(art["link"])
+        seen_titles.add(t_key)
+        articles.append(art)
+
+    return articles[:140]
 
 
 def main():
@@ -428,7 +490,7 @@ def main():
     with open("docs/data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
 
-    print(f"[OK] Xuất data.json ({len(payload['stocks'])} mã, {len(payload['news'])} tin) lúc {now_str}")
+    print(f"[OK] Xuất data.json ({len(payload['stocks'])} mã, {len(payload['news'])} tin từ {len(RSS_FEEDS)} luồng) lúc {now_str}")
 
 
 if __name__ == "__main__":
