@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0b1120" />
   <style>
     :root {
-      --bg: #0b1120; --card: #131c31; --border: #23304c; --text: #f1f5f9;
+      --bg: #0b1120; --card: #131c31; --card2: #0f172a; --border: #23304c; --text: #f1f5f9;
       --muted: #94a3b8; --green: #22c55e; --red: #ef4444; --yellow: #eab308;
       --ceil: #c084fc; --floor: #38bdf8; --accent: #38bdf8;
     }
@@ -24,10 +24,23 @@
     .container { max-width: 720px; margin: 0 auto; padding: 14px 16px; }
     .section { display: none; }
     .section.active { display: block; }
-    .search-box { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); margin-bottom: 10px; font-size: 14px; }
+
+    .filter-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .search-box { flex: 1; width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; outline: none; }
+    .src-select { width: 138px; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; outline: none; }
     .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 6px; -webkit-overflow-scrolling: touch; }
     .chip { white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 12px; border: 1px solid var(--border); cursor: pointer; }
     .chip.active { background: #1e293b; color: #fff; border-color: var(--accent); }
+
+    /* Kho Báo cáo CTCK & Cổng dữ liệu (1 chạm) */
+    .portal-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+    .portal-hdr { padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--accent); }
+    .portal-body { display: none; padding: 0 12px 12px; border-top: 1px solid var(--border); }
+    .portal-box.open .portal-body { display: block; }
+    .portal-grp { font-size: 11px; color: var(--muted); margin: 10px 0 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .portal-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .portal-link { text-decoration: none; font-size: 12px; font-weight: 600; color: var(--text); background: var(--card2); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; }
+    .portal-link:active { border-color: var(--accent); }
 
     .stock-card { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; border: 1px solid var(--border); }
     .stock-card.open { border-color: var(--accent); }
@@ -59,6 +72,7 @@
     .news-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 8px; }
     .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
     .tag { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+    .load-more { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--accent); font-weight: 600; cursor: pointer; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -80,13 +94,44 @@
 
   <main class="container">
     <section id="tab-news" class="section active">
-      <input type="text" id="searchInput" class="search-box" placeholder="Tìm tin (thép, xi măng, HPG, lãi suất...)" oninput="renderNews()" />
+      <!-- KHO BÁO CÁO CTCK & CỔNG DỮ LIỆU CHÍNH THỐNG (ĐỦ 25 NGUỒN) -->
+      <div id="portalBox" class="portal-box">
+        <div class="portal-hdr" onclick="togglePortals()">
+          <span>📑 Báo cáo CTCK & Cổng dữ liệu (10 nguồn chính thống)</span>
+          <span id="portalArrow">▼</span>
+        </div>
+        <div class="portal-body">
+          <div class="portal-grp">Trung tâm phân tích CTCK (Báo cáo PDF)</div>
+          <div class="portal-grid">
+            <a class="portal-link" href="https://www.ssi.com.vn/khach-hang-ca-nhan/ban-tin-thi-truong" target="_blank" rel="noopener">SSI Research</a>
+            <a class="portal-link" href="https://www.vndirect.com.vn/category/bao-cao-vi-mo-vi-chuyen-de-su-kien/" target="_blank" rel="noopener">VNDirect</a>
+            <a class="portal-link" href="https://www.vcbs.com.vn/trung-tam-phan-tich" target="_blank" rel="noopener">VCBS</a>
+            <a class="portal-link" href="https://www.bvsc.com.vn/danhmuc/phan-tich/bao-cao-chi-tiet-bvsc/bao-cao-vi-mo-thi-truong/" target="_blank" rel="noopener">BVSC</a>
+            <a class="portal-link" href="https://acbs.com.vn/bao-cao" target="_blank" rel="noopener">ACBS</a>
+            <a class="portal-link" href="https://www.abs.vn/phan-tich-dau-tu/trung-tam-phan-tich/toan-canh-thi-truong/" target="_blank" rel="noopener">ABS</a>
+            <a class="portal-link" href="https://trading.vietcap.com.vn/iq/report?language=vi" target="_blank" rel="noopener">Vietcap IQ</a>
+          </div>
+          <div class="portal-grp">Dữ liệu Vĩ mô & Công bố thông tin</div>
+          <div class="portal-grid">
+            <a class="portal-link" href="https://congbothongtin.ssc.gov.vn/faces/NewsSearch" target="_blank" rel="noopener">🏛️ UBCKNN (CBTT)</a>
+            <a class="portal-link" href="https://www.nso.gov.vn/" target="_blank" rel="noopener">📊 Cục Thống Kê (NSO)</a>
+            <a class="portal-link" href="https://tradingeconomics.com/" target="_blank" rel="noopener">🌍 Trading Economics</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <input type="text" id="searchInput" class="search-box" placeholder="Tìm tin (thép, lãi suất, HPG...)" oninput="resetNewsPage()" />
+        <select id="sourceSelect" class="src-select" onchange="resetNewsPage()">
+          <option value="ALL">Mọi nguồn</option>
+        </select>
+      </div>
       <div id="categoryChips" class="chips"></div>
       <div id="newsList"></div>
     </section>
 
     <section id="tab-stocks" class="section">
-      <input type="text" id="stockSearch" class="search-box" placeholder="Tìm mã CP (HPG, CTD, SSI...) hoặc gõ mã bất kỳ" oninput="renderStocks()" />
+      <input type="text" id="stockSearch" class="search-box" style="margin-bottom:10px" placeholder="Tìm mã CP (HPG, CTD, SSI...) hoặc gõ mã bất kỳ" oninput="renderStocks()" />
       <div id="sectorChips" class="chips"></div>
       <div id="stockList"></div>
     </section>
@@ -96,6 +141,7 @@
     let appData = { stocks: [], news: [] };
     let selectedCat = "Tất cả";
     let selectedSector = "Tất cả";
+    let newsLimit = 30;
     let favs = JSON.parse(localStorage.getItem("finnews_favs") || "[]");
 
     function switchTab(name, btn) {
@@ -103,6 +149,12 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("tab-" + name).classList.add("active");
       btn.classList.add("active");
+    }
+
+    function togglePortals() {
+      const box = document.getElementById("portalBox");
+      box.classList.toggle("open");
+      document.getElementById("portalArrow").textContent = box.classList.contains("open") ? "▲" : "▼";
     }
 
     const fmt = n => Number(n || 0).toLocaleString("vi-VN");
@@ -118,9 +170,11 @@
     function filterNewsBySymbol(symbol, event) {
       event.stopPropagation();
       selectedCat = "Tất cả";
+      document.getElementById("sourceSelect").value = "ALL";
       document.getElementById("searchInput").value = symbol;
       switchTab("news", document.getElementById("btn-news"));
-      renderChips(); renderNews();
+      renderChips();
+      resetNewsPage();
     }
 
     function renderSectorChips() {
@@ -196,28 +250,47 @@
       }).join("");
     }
 
+    function renderSourceSelect() {
+      const sources = [...new Set(appData.news.map(n => n.source))].sort();
+      document.getElementById("sourceSelect").innerHTML =
+        `<option value="ALL">Mọi nguồn (${sources.length})</option>` +
+        sources.map(s => `<option value="${s}">${s}</option>`).join("");
+    }
+
     function renderChips() {
-      const cats = ["Tất cả", "Nổi bật", ...new Set(appData.news.map(n => n.category))];
+      const cats = ["Tất cả", "🔥 Nổi bật", ...new Set(appData.news.map(n => n.category))];
       document.getElementById("categoryChips").innerHTML = cats.map(c => `
         <button class="chip ${c === selectedCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>
       `).join("");
     }
-    function setCat(c) { selectedCat = c; renderChips(); renderNews(); }
+    function setCat(c) { selectedCat = c; renderChips(); resetNewsPage(); }
+    function resetNewsPage() { newsLimit = 30; renderNews(); }
+    function loadMoreNews() { newsLimit += 30; renderNews(); }
 
     function renderNews() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const src = document.getElementById("sourceSelect").value;
+
       const filtered = appData.news.filter(n => {
-        const matchCat = selectedCat === "Tất cả" || (selectedCat === "Nổi bật" && n.tags.length > 0) || n.category === selectedCat;
+        const matchCat = selectedCat === "Tất cả" || (selectedCat === "🔥 Nổi bật" && n.tags.length > 0) || n.category === selectedCat;
+        const matchSrc = src === "ALL" || n.source === src;
         const matchQ = !q || n.title.toLowerCase().includes(q) || n.source.toLowerCase().includes(q);
-        return matchCat && matchQ;
+        return matchCat && matchSrc && matchQ;
       });
-      document.getElementById("newsList").innerHTML = filtered.map(n => `
+
+      const slice = filtered.slice(0, newsLimit);
+      let html = slice.map(n => `
         <a class="news-card" href="${n.link}" target="_blank" rel="noopener">
           <div class="news-title">${n.title}</div>
           ${n.tags.length ? `<div class="tags">${n.tags.map(t => `<span class="tag">#${t}</span>`).join("")}</div>` : ""}
-          <div class="news-meta"><span>${n.source}</span><span>${n.published}</span></div>
+          <div class="news-meta"><span>${n.source} · ${n.category}</span><span>${n.published}</span></div>
         </a>
-      `).join("") || "<p style='color:#94a3b8'>Không tìm thấy bài viết phù hợp.</p>";
+      `).join("");
+
+      if (filtered.length > newsLimit) {
+        html += `<button class="load-more" onclick="loadMoreNews()">Xem thêm tin (${filtered.length - newsLimit} bài còn lại)</button>`;
+      }
+      document.getElementById("newsList").innerHTML = html || "<p style='color:#94a3b8'>Không tìm thấy bài viết phù hợp.</p>";
     }
 
     async function init() {
@@ -235,6 +308,7 @@
         }
         renderSectorChips();
         renderStocks();
+        renderSourceSelect();
         renderChips();
         renderNews();
       } catch (e) {
